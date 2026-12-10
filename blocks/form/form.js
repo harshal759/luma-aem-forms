@@ -507,8 +507,26 @@ function takeRedirectRow(block) {
   return row.children[1].textContent.trim();
 }
 
+/**
+ * Reads and removes the optional post-submit rows (form-type, webhook, webhook-form-id, button-data,
+ * redirect-delay), see scripts/form-post-submit.js. The form type is worked out from the form title
+ * when it is not authored.
+ */
+function takePostSubmitRows(block) {
+  const keys = ['form-type', 'webhook', 'webhook-form-id', 'button-data', 'redirect-delay'];
+  const config = {};
+  [...block.children].forEach((row) => {
+    const key = row.children.length === 2 ? row.children[0].textContent.trim().toLowerCase() : '';
+    if (!keys.includes(key)) return;
+    config[key] = row.children[1].textContent.trim();
+    row.remove();
+  });
+  return config;
+}
+
 export default async function decorate(block) {
   const redirect = takeRedirectRow(block);
+  const postSubmit = takePostSubmitRows(block);
   let container = block.querySelector('a[href]');
   let formDef;
   let pathname;
@@ -558,6 +576,10 @@ export default async function decorate(block) {
     }
     form.dataset.redirectUrl = redirect || formDef.redirectUrl || '';
     form.dataset.thankYouMsg = formDef.thankYouMsg || '';
+    // the form title, or the last part of the form path, tells the type (luma-sign-in, luma-checkout, ...)
+    // unless form-type is authored
+    const formName = formDef.title || pathname?.split('/').filter(Boolean).pop() || '';
+    form.dataset.postSubmit = JSON.stringify({ ...postSubmit, 'form-id': formName });
     form.dataset.action = formDef.action || pathname?.split('.json')[0];
     form.dataset.source = source;
     form.dataset.rules = rules;

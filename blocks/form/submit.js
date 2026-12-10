@@ -1,9 +1,32 @@
 import { DEFAULT_THANK_YOU_MESSAGE, getSubmitBaseUrl } from './constant.js';
+import { runPostSubmit } from '../../scripts/form-post-submit.js';
 
 const ENABLE_SHEET_POST_SUBMIT = false;
 
-export function submitSuccess(e, form) {
+/**
+ * The submitted values by field name, read before the form is reset. The ids AEM puts in front of
+ * a radio group name (radiobutton-1a2b3c_paymentType) are removed so the names match the data layer.
+ */
+function readSubmittedValues(form) {
+  const values = {};
+  new FormData(form).forEach((value, name) => {
+    if (typeof value === 'string') values[name.replace(/^[a-z]+-[0-9a-f]+_/, '')] = value;
+  });
+  return values;
+}
+
+export async function submitSuccess(e, form) {
   const { payload } = e;
+  // save the visitor, webhook, data sheet (scripts/form-post-submit.js). The redirect and the thank-you
+  // message stay below: they come from the AEM form or the redirect row.
+  const values = readSubmittedValues(form);
+  try {
+    const settings = JSON.parse(form.dataset.postSubmit || '{}');
+    await runPostSubmit({ config: settings, values });
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.error('post submit failed', err);
+  }
   const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
   const thankYouMsg = form.dataset.thankYouMsg || payload?.body?.thankYouMessage;
   if (redirectUrl) {
