@@ -4,9 +4,11 @@
  * purchase event, then empties the cart, product and commerce data in the data layer: on leaving
  * the page, or after 5 seconds, so Launch reads the full order first. Person and address data stay.
  * DA change: the order number from the URL is written as text, not HTML.
+ * Renders the whole page like luma.adobedemosystem.com: title, order number, the three paragraphs
+ * and the RETURN TO HOME PAGE button, so the page only needs this block.
  *
  * Authored config (key / value rows, all optional):
- *   purchase-event   event fired when the page opens, for example purchaseOrder (default none)
+ *   purchase-event   event fired when the page opens (default purchaseOrder)
  */
 import { readBlockConfig } from '../../scripts/aem.js';
 import { dispatchCustomEvent } from '../../scripts/custom-events.js';
@@ -71,14 +73,20 @@ export default function decorate(block) {
     el('h1', 'order-confirmation-title', 'THANK YOU!'),
     el('p', 'order-confirmation-subtitle', 'WE RECEIVED YOUR ORDER'),
     orderInfo,
+    el('p', 'order-confirmation-details', 'We are processing your order and a confirmation email has been sent to your email address.'),
+    el('p', 'order-confirmation-details', 'Please check your inbox for further details on shipping and contacts.'),
+    el('p', 'order-confirmation-support', 'If you experience any problems or just have a question, you can email us and we will get back to you shortly.'),
   );
+  const homeButton = el('button', 'order-confirmation-btn', 'RETURN TO HOME PAGE');
+  homeButton.type = 'button';
+  homeButton.addEventListener('click', () => { window.location.href = '/'; });
   const content = el('div', 'order-confirmation-content');
-  content.append(message);
+  content.append(message, homeButton);
   const container = el('div', 'order-confirmation-container');
   container.append(content);
   block.replaceChildren(container);
 
   // purchase event first, the reset comes later so the event carries the whole order
-  if (config['purchase-event']) dispatchCustomEvent(config['purchase-event']);
+  dispatchCustomEvent(config['purchase-event'] || 'purchaseOrder');
   scheduleCartReset();
 }
