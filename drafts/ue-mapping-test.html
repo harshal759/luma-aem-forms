@@ -1,0 +1,148 @@
+<!--
+  Test page for the UE/DA field mappings (ue/models/blocks/*.json).
+  It holds one instance of every block that has a UE model, authored the way the models say
+  (columns, rows, config cells). Serve it with the local test server and run
+  ue/scripts/check-mappings.js in the browser console: every da field selector is evaluated
+  against the decorated markup of its block.
+-->
+<main>
+  <div>
+    <h1>UE / DA mapping test page</h1>
+    <p>One block of each kind. Open the console and run the mapping check.</p>
+  </div>
+
+  <div>
+    <div class="hero">
+      <div><div><picture><img src="/icons/teaser_innerswoosh.svg" alt="hero alt"></picture></div></div>
+      <div><div><h2>Hero heading</h2><p>Hero text</p><p><a href="/en/men">Shop now</a></p></div></div>
+      <div><div><p>true</p></div></div>
+      <div><div><p>image-background-text-left</p></div></div>
+      <div><div><p>button</p></div></div>
+      <div><div><p>default</p></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cards">
+      <div>
+        <div><picture><img src="/icons/teaser_innerswoosh.svg" alt="card one alt"></picture></div>
+        <div><p>Card one</p><p><a href="/en/men">Card one link</a></p></div>
+        <div><p>teaser-overlay</p></div>
+        <div><p>default</p></div>
+      </div>
+      <div>
+        <div><picture><img src="/icons/teaser_innerswoosh.svg" alt="card two alt"></picture></div>
+        <div><p>Card two</p><p><a href="/en/men">Card two link</a></p></div>
+        <div><p>image-left</p></div>
+        <div><p>cta-button</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="carousel">
+      <div><div><h2>Carousel intro</h2></div></div>
+      <div>
+        <div><picture><img src="/icons/teaser_innerswoosh.svg" alt="slide one alt"></picture></div>
+        <div><p>Slide one</p><p><a href="/en/men">Slide one link</a></p></div>
+        <div><p>teaser-overlay</p></div>
+        <div><p>cta-button</p></div>
+      </div>
+      <div>
+        <div><picture><img src="/icons/teaser_innerswoosh.svg" alt="slide two alt"></picture></div>
+        <div><p>Slide two</p><p><a href="/en/men">Slide two link</a></p></div>
+        <div><p>image-top</p></div>
+        <div><p>cta-button-secondary</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="accordion">
+      <div><div>Accordion summary one</div><div><p>Accordion text one</p></div></div>
+      <div><div>Accordion summary two</div><div><p>Accordion text two</p></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="tabs">
+      <div>
+        <div><p>Tab one</p></div>
+        <div><p>Tab one heading</p></div>
+        <div><p>h3</p></div>
+        <div><picture><img src="/icons/teaser_innerswoosh.svg" alt="tab one alt"></picture></div>
+        <div><p>Tab one content</p></div>
+      </div>
+      <div>
+        <div><p>Tab two</p></div>
+        <div><p>Tab two heading</p></div>
+        <div><p>h2</p></div>
+        <div><picture><img src="/icons/teaser_innerswoosh.svg" alt="tab two alt"></picture></div>
+        <div><p>Tab two content</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="columns">
+      <div>
+        <div><p>Column one text</p></div>
+        <div><picture><img src="/icons/teaser_innerswoosh.svg" alt="column alt"></picture></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="quote">
+      <div><div><p>The quote text</p></div></div>
+      <div><div><p><em>The author</em></p></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="video">
+      <div><div><p><a href="https://example.com/video.mp4">https://example.com/video.mp4</a></p></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="teaser">
+      <div><div><p>Teaser blurb</p></div></div>
+      <div><div><p>image</p></div></div>
+      <div><div><p></p></div></div>
+      <div><div><picture><img src="/icons/teaser_innerswoosh.svg" alt="teaser alt"></picture></div></div>
+      <div><div><p>Teaser button</p></div></div>
+      <div><div><a href="/en/men">/en/men</a></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="promotion">
+      <div><div><p>/content/dam/luma/promo</p></div></div>
+      <div><div><p>master</p></div></div>
+      <div><div><p>image-left</p></div></div>
+      <div><div><p>text-center</p></div></div>
+      <div><div><p>target-global-mbox</p></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="dynamicmedia-template">
+      <div><div><p>inline</p></div></div>
+      <div><div><p>https://smartimaging.scene7.com/is/image/DynamicMediaNA/WKND%20Template</p></div></div>
+      <div><div><p>wid=100,hei=100</p></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="fragment">
+      <div><div><p><a href="/drafts/ue-mapping-fragment">/drafts/ue-mapping-fragment</a></p></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="search">
+      <div><div><p><a href="/query-index.json">/query-index.json</a></p></div></div>
+    </div>
+  </div>
+</main>

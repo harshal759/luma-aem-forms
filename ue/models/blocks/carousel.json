@@ -1,0 +1,123 @@
+{
+  "definitions": [
+    {
+      "title": "Carousel",
+      "id": "carousel",
+      "filter": "carousel",
+      "plugins": {
+        "da": {
+          "rows": 0,
+          "columns": 0
+        }
+      }
+    },
+    {
+      "title": "Carousel Card",
+      "id": "carousel-card",
+      "model": "carousel-card",
+      "plugins": {
+        "da": {
+          "rows": 1,
+          "columns": 4,
+          "fields": [
+            { "name": "backgroundImage", "selector": "div:nth-child(1)>picture>img[src]" },
+            { "name": "backgroundImageAlt", "selector": "div:nth-child(1)>picture>img[alt]" },
+            { "name": "text", "selector": "div:nth-child(2)" },
+            { "name": "style", "selector": "div:nth-child(3)>p" },
+            { "name": "cta", "selector": "div:nth-child(4)>p" }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "carousel-card",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "backgroundImage",
+          "label": "Background Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "backgroundImageAlt",
+          "label": "Background Image Alt",
+          "value": ""
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "label": "Text",
+          "valueType": "string",
+          "value":""
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "style",
+          "label": "Style",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "Image Top",
+              "value": "image-top"
+            },
+            {
+              "name": "Image Bottom",
+              "value": "image-bottom"
+            },
+            {
+              "name": "Teaser Overlay",
+              "value": "teaser-overlay"
+            },
+            {
+              "name": "Teaser Card",
+              "value": "teaser-card"
+            }
+          ],
+          "value": "default",
+          "required": true
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "cta",
+          "label": "CTA",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "Button",
+              "value": "cta-button"
+            },
+            {
+              "name": "Button Secondary",
+              "value": "cta-button-secondary"
+            },
+            {
+              "name": "Button Dark",
+              "value": "cta-button-dark"
+            }
+          ],
+          "value": "default",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "carousel",
+      "components": ["carousel-card"]
+    }
+  ]
+}

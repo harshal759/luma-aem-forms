@@ -1,0 +1,446 @@
+/*
+ * Theme variables (shared with category-products-lister). The block only reads them; a site
+ * theme file sets them, e.g. styles/luma-theme.css: body.luma-theme .product-detail { ... }
+ *   --product-text-color        --product-muted-color      --product-title-font
+ *   --product-category-size     --product-title-size       --product-card-bg
+ *   --product-card-border       --product-card-radius      --product-card-hover-shadow
+ *   --product-media-bg          --product-media-height     --product-grid-gap
+ *   --product-button-bg         --product-button-text      --product-button-hover-bg
+ *   --product-button-radius     --product-secondary-button-bg
+ *   --product-secondary-button-text                        --product-divider-color
+ *   --product-placeholder-bg    --product-error-color
+ */
+
+.product-detail {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px;
+  color: var(--product-text-color, #212529);
+}
+
+.product-detail .pd-loading,
+.product-detail .pd-error {
+  margin: 0;
+  padding: 60px 20px;
+  font-size: 1.125rem;
+  color: var(--product-muted-color, #666);
+  text-align: center;
+}
+
+.product-detail .pd-error {
+  color: var(--product-error-color, #d32f2f);
+}
+
+/* One column on phones, image + content side by side from 900px */
+.product-detail .pd-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.product-detail .pd-image {
+  overflow: hidden;
+  border-radius: var(--product-card-radius, 8px);
+  background: var(--product-media-bg, #f8f9fa);
+}
+
+.product-detail .pd-image picture,
+.product-detail .pd-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-detail .product-image-placeholder {
+  background: var(--product-placeholder-bg, #f1f3f5);
+}
+
+.product-detail .pd-image .product-image-placeholder {
+  aspect-ratio: 4 / 5;
+}
+
+.product-detail .pd-content {
+  min-width: 0;
+  text-align: left;
+}
+
+.product-detail .pd-category {
+  margin: 0 0 10px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--product-muted-color, #6c757d);
+}
+
+.product-detail .pd-name {
+  margin: 0;
+  font-family: var(--product-title-font, var(--heading-font-family));
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--product-text-color, #212529);
+  overflow-wrap: anywhere;
+}
+
+.product-detail .pd-price {
+  margin: 18px 0 20px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--product-text-color, #212529);
+}
+
+.product-detail .pd-description {
+  margin: 0 0 24px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--product-divider-color, #e9ecef);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--product-muted-color, #495057);
+  overflow-wrap: anywhere;
+}
+
+.product-detail .pd-description p {
+  margin: 0 0 20px;
+}
+
+.product-detail .pd-description p:last-child {
+  margin-bottom: 0;
+}
+
+.product-detail .pd-description ul,
+.product-detail .pd-description ol {
+  margin: 20px 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.product-detail .pd-description li {
+  position: relative;
+  margin-bottom: 12px;
+  padding-left: 24px;
+}
+
+.product-detail .pd-description li::before {
+  content: '•';
+  position: absolute;
+  left: 8px;
+  font-weight: 700;
+  color: var(--product-text-color, #212529);
+}
+
+.product-detail .pd-quantity {
+  margin: 0 0 32px;
+}
+
+.product-detail .pd-quantity-title {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--product-text-color, #212529);
+}
+
+.product-detail .pd-quantity-select-wrapper {
+  position: relative;
+  max-width: 300px;
+}
+
+.product-detail .pd-quantity-select {
+  width: 100%;
+  padding: 12px 32px 12px 16px;
+  border: 1px solid var(--product-divider-color, #cbd5e1);
+  border-radius: var(--product-button-radius, 2px);
+  background-color: var(--product-card-bg, #fff);
+  font: inherit;
+  color: var(--product-text-color, #212529);
+  appearance: none;
+  cursor: pointer;
+}
+
+.product-detail .pd-quantity-select:focus {
+  outline: 2px solid var(--product-text-color, #212529);
+  outline-offset: 1px;
+}
+
+.product-detail .pd-quantity-select-wrapper::after {
+  content: '▼';
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  font-size: 0.65rem;
+  color: var(--product-muted-color, #495057);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.product-detail .pd-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-detail .pd-btn {
+  flex: 1;
+  margin: 0;
+  padding: 15px 24px;
+  border: 2px solid var(--product-button-bg, #212529);
+  border-radius: var(--product-button-radius, 2px);
+  font-family: var(--body-font-family);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: normal;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-detail .pd-btn-primary {
+  background: var(--product-button-bg, #212529);
+  color: var(--product-button-text, #fff);
+}
+
+.product-detail .pd-btn-primary:hover,
+.product-detail .pd-btn-primary:focus-visible {
+  border-color: var(--product-button-hover-bg, #000);
+  background: var(--product-button-hover-bg, #000);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+}
+
+.product-detail .pd-btn-secondary {
+  background: var(--product-secondary-button-bg, #fff);
+  color: var(--product-secondary-button-text, #212529);
+}
+
+.product-detail .pd-btn-secondary:hover,
+.product-detail .pd-btn-secondary:focus-visible {
+  background: var(--product-button-bg, #212529);
+  color: var(--product-button-text, #fff);
+}
+
+/* You may also like: same card look as category-products-lister */
+.product-detail .pd-recommendations {
+  margin-top: 60px;
+  padding-top: 48px;
+  border-top: 2px solid var(--product-divider-color, #e9ecef);
+}
+
+.product-detail .pd-rec-title {
+  margin: 0 0 32px;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--product-text-color, #212529);
+}
+
+.product-detail .pd-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--product-grid-gap, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-detail .pd-rec-card {
+  overflow: hidden;
+  border: var(--product-card-border, none);
+  border-radius: var(--product-card-radius, 0);
+  background: var(--product-card-bg, #fff);
+  transition: box-shadow 0.3s ease;
+}
+
+.product-detail .pd-rec-card:hover {
+  box-shadow: var(--product-card-hover-shadow, 0 4px 12px rgb(0 0 0 / 10%));
+}
+
+.product-detail .pd-rec-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal; /* global a rule in styles.css sets nowrap */
+}
+
+/* Drop the global link chevron (styles.css a::after) */
+.product-detail .pd-rec-card a::after {
+  content: none;
+}
+
+.product-detail .pd-rec-card-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--product-media-height, 200px);
+  overflow: hidden;
+  background: var(--product-media-bg, rgb(0 0 0 / 4%));
+}
+
+.product-detail .pd-rec-card-media picture,
+.product-detail .pd-rec-card-media img,
+.product-detail .pd-rec-card-media .product-image-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.product-detail .pd-rec-card-media img {
+  object-fit: contain;
+  filter: brightness(0.96);
+  transition: transform 0.3s ease;
+}
+
+.product-detail .pd-rec-card a:hover .pd-rec-card-media img {
+  transform: scale(1.03);
+}
+
+.product-detail .pd-rec-card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.product-detail .pd-rec-card-category {
+  margin: 0;
+  font-size: var(--product-category-size, 11px);
+  line-height: 1.2;
+  color: var(--product-muted-color, #888);
+}
+
+.product-detail .pd-rec-card-title {
+  margin: 0;
+  font-family: var(--product-title-font, var(--heading-font-family));
+  font-size: var(--product-title-size, 16px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--product-text-color, #2c2c2c);
+  overflow-wrap: anywhere;
+}
+
+.product-detail .pd-rec-card a:hover .pd-rec-card-title,
+.product-detail .pd-rec-card a:focus-visible .pd-rec-card-title {
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  .product-detail {
+    padding: 20px;
+  }
+
+  .product-detail .pd-category {
+    margin-bottom: 12px;
+    font-size: 0.7rem;
+    letter-spacing: 1.3px;
+  }
+
+  .product-detail .pd-name {
+    font-size: 1.75rem;
+  }
+
+  .product-detail .pd-price {
+    margin: 20px 0 28px;
+    font-size: 1.5rem;
+  }
+
+  .product-detail .pd-description {
+    margin-bottom: 28px;
+    font-size: 1rem;
+  }
+
+  .product-detail .pd-actions {
+    flex-direction: row;
+  }
+
+  .product-detail .pd-btn {
+    padding: 16px 32px;
+  }
+}
+
+@media (width >= 900px) {
+  .product-detail {
+    padding: 24px;
+  }
+
+  .product-detail .pd-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .product-detail .pd-image {
+    position: sticky;
+    top: 32px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+  }
+
+  .product-detail .pd-content {
+    padding-top: 8px;
+  }
+
+  .product-detail .pd-name {
+    font-size: 2rem;
+  }
+
+  .product-detail .pd-price {
+    margin: 22px 0 28px;
+    font-size: 1.625rem;
+  }
+
+  .product-detail .pd-description {
+    margin-bottom: 32px;
+    padding-top: 24px;
+  }
+
+  .product-detail .pd-btn {
+    padding: 18px 40px;
+    font-size: 0.9375rem;
+  }
+
+  .product-detail .pd-recommendations {
+    margin-top: 80px;
+    padding-top: 60px;
+  }
+
+  .product-detail .pd-rec-title {
+    margin-bottom: 40px;
+    font-size: 2rem;
+  }
+
+  .product-detail .pd-rec-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1200px) {
+  .product-detail {
+    padding: 32px;
+  }
+
+  .product-detail .pd-container {
+    grid-template-columns: 55% 45%;
+    gap: 64px;
+  }
+
+  .product-detail .pd-name {
+    font-size: 2.25rem;
+  }
+
+  .product-detail .pd-price {
+    margin: 24px 0 32px;
+    font-size: 1.75rem;
+  }
+
+  .product-detail .pd-description {
+    margin-bottom: 40px;
+  }
+}

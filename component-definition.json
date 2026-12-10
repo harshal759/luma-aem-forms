@@ -1,0 +1,476 @@
+{
+  "groups": [
+    {
+      "title": "Default Content",
+      "id": "default",
+      "components": [
+        {
+          "title": "Text",
+          "id": "text",
+          "plugins": {
+            "da": {
+              "name": "text",
+              "type": "text"
+            }
+          }
+        },
+        {
+          "title": "Image",
+          "id": "image",
+          "plugins": {
+            "da": {
+              "name": "image",
+              "type": "image"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sections",
+      "id": "sections",
+      "components": [
+        {
+          "title": "Section",
+          "id": "section",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div></div>"
+            }
+          },
+          "filter": "section",
+          "model": "section"
+        }
+      ]
+    },
+    {
+      "title": "Blocks",
+      "id": "blocks",
+      "components": [
+        {
+          "title": "Accordion",
+          "id": "accordion",
+          "filter": "accordion",
+          "plugins": {
+            "da": {
+              "rows": 0,
+              "columns": 0
+            }
+          }
+        },
+        {
+          "title": "Accordion Item",
+          "id": "accordion-item",
+          "model": "accordion-item",
+          "plugins": {
+            "da": {
+              "rows": 1,
+              "columns": 2,
+              "fields": [
+                {
+                  "name": "summary",
+                  "selector": "div:nth-child(1)"
+                },
+                {
+                  "name": "text",
+                  "selector": "div:nth-child(2)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Cards",
+          "id": "cards",
+          "filter": "cards",
+          "plugins": {
+            "da": {
+              "rows": 0,
+              "columns": 0
+            }
+          }
+        },
+        {
+          "title": "Card",
+          "id": "card",
+          "model": "card",
+          "plugins": {
+            "da": {
+              "rows": 1,
+              "columns": 4,
+              "fields": [
+                {
+                  "name": "image",
+                  "selector": "div:nth-child(1)>picture>img[src]"
+                },
+                {
+                  "name": "imageAlt",
+                  "selector": "div:nth-child(1)>picture>img[alt]"
+                },
+                {
+                  "name": "text",
+                  "selector": "div:nth-child(2)"
+                },
+                {
+                  "name": "position",
+                  "selector": "div:nth-child(3)>p"
+                },
+                {
+                  "name": "ctaStyle",
+                  "selector": "div:nth-child(4)>p"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Carousel",
+          "id": "carousel",
+          "filter": "carousel",
+          "plugins": {
+            "da": {
+              "rows": 0,
+              "columns": 0
+            }
+          }
+        },
+        {
+          "title": "Carousel Card",
+          "id": "carousel-card",
+          "model": "carousel-card",
+          "plugins": {
+            "da": {
+              "rows": 1,
+              "columns": 4,
+              "fields": [
+                {
+                  "name": "backgroundImage",
+                  "selector": "div:nth-child(1)>picture>img[src]"
+                },
+                {
+                  "name": "backgroundImageAlt",
+                  "selector": "div:nth-child(1)>picture>img[alt]"
+                },
+                {
+                  "name": "text",
+                  "selector": "div:nth-child(2)"
+                },
+                {
+                  "name": "style",
+                  "selector": "div:nth-child(3)>p"
+                },
+                {
+                  "name": "cta",
+                  "selector": "div:nth-child(4)>p"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Columns",
+          "id": "columns",
+          "model": "columns",
+          "filter": "columns",
+          "plugins": {
+            "da": {
+              "name": "columns",
+              "rows": 1,
+              "columns": 2,
+              "behaviour": "columns"
+            }
+          }
+        },
+        {
+          "title": "Columns Row",
+          "id": "columns-row",
+          "model": "columns-row",
+          "filter": "columns-row",
+          "plugins": {
+            "da": {
+              "name": "columns-row",
+              "behaviour": "columns-row"
+            }
+          }
+        },
+        {
+          "title": "Columns Cell",
+          "id": "columns-cell",
+          "model": "columns-cell",
+          "filter": "columns-cell",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div></div>",
+              "behaviour": "columns-cell"
+            }
+          }
+        },
+        {
+          "title": "Dynamic Media Template",
+          "id": "dynamicmedia-template",
+          "model": "dynamicmedia-template",
+          "plugins": {
+            "da": {
+              "rows": 3,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "type",
+                  "selector": "div:nth-child(1)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "dynamicMediaUrl",
+                  "selector": "div:nth-child(2)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "variableMappings",
+                  "selector": "div:nth-child(3)>div:nth-child(1)>p"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Fragment",
+          "id": "fragment",
+          "model": "fragment",
+          "plugins": {
+            "da": {
+              "rows": 1,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "fragmentUrl",
+                  "selector": "div>div>p>a[href]"
+                },
+                {
+                  "name": "fragmentUrlText",
+                  "selector": "div>div>p>a"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Hero",
+          "id": "hero",
+          "model": "hero",
+          "plugins": {
+            "da": {
+              "rows": 6,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "image",
+                  "selector": "div:nth-child(1)>div>picture>img[src]"
+                },
+                {
+                  "name": "alt",
+                  "selector": "div:nth-child(1)>div>picture>img[alt]"
+                },
+                {
+                  "name": "text",
+                  "selector": "div:nth-child(2)>div"
+                },
+                {
+                  "name": "underline",
+                  "selector": "div:nth-child(3)>div>p"
+                },
+                {
+                  "name": "layoutStyle",
+                  "selector": "div:nth-child(4)>div>p"
+                },
+                {
+                  "name": "ctaStyle",
+                  "selector": "div:nth-child(5)>div>p"
+                },
+                {
+                  "name": "backgroundStyle",
+                  "selector": "div:nth-child(6)>div>p"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Promotion",
+          "id": "promotion",
+          "model": "promotion",
+          "plugins": {
+            "da": {
+              "rows": 5,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "contentFragment",
+                  "selector": "div:nth-child(1)>div>p"
+                },
+                {
+                  "name": "contentFragmentVariation",
+                  "selector": "div:nth-child(2)>div>p"
+                },
+                {
+                  "name": "displaystyle",
+                  "selector": "div:nth-child(3)>div>p"
+                },
+                {
+                  "name": "alignment",
+                  "selector": "div:nth-child(4)>div>p"
+                },
+                {
+                  "name": "mbox",
+                  "selector": "div:nth-child(5)>div>p"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Quote",
+          "id": "quote",
+          "model": "quote",
+          "plugins": {
+            "da": {
+              "rows": 2,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "quote",
+                  "selector": "div:nth-child(1)>div:nth-child(1)"
+                },
+                {
+                  "name": "author",
+                  "selector": "div:nth-child(2)>div:nth-child(1)>p:nth-child(1)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Search",
+          "id": "search",
+          "model": "search",
+          "plugins": {
+            "da": {
+              "rows": 1,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "searchUrl",
+                  "selector": "div:nth-child(1)>div>p>a[href]"
+                },
+                {
+                  "name": "searchUrlText",
+                  "selector": "div:nth-child(1)>div>p>a"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Tabs",
+          "id": "tabs",
+          "model": "tabs",
+          "filter": "tabs",
+          "plugins": {
+            "da": {
+              "rows": 0,
+              "columns": 0
+            }
+          }
+        },
+        {
+          "title": "Tabs Item",
+          "id": "tabs-item",
+          "model": "tabs-item",
+          "plugins": {
+            "da": {
+              "rows": 1,
+              "columns": 5,
+              "fields": [
+                {
+                  "name": "title",
+                  "selector": "div:nth-child(1)>p:nth-child(1)"
+                },
+                {
+                  "name": "heading",
+                  "selector": "div:nth-child(2)>p:nth-child(1)"
+                },
+                {
+                  "name": "headingType",
+                  "selector": "div:nth-child(3)>p:nth-child(1)"
+                },
+                {
+                  "name": "image",
+                  "selector": "div:nth-child(4)>picture>img[src]"
+                },
+                {
+                  "name": "imageAlt",
+                  "selector": "div:nth-child(4)>picture>img[alt]"
+                },
+                {
+                  "name": "content",
+                  "selector": "div:nth-child(5)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Teaser",
+          "id": "teaser",
+          "model": "teaser",
+          "plugins": {
+            "da": {
+              "rows": 6,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "teaserBlurb",
+                  "selector": "div:nth-child(1)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "teaserStyle",
+                  "selector": "div:nth-child(2)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "videoReference",
+                  "selector": "div:nth-child(3)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "imageReference",
+                  "selector": "div:nth-child(4)>div:nth-child(1)>picture>img[src]"
+                },
+                {
+                  "name": "buttonText",
+                  "selector": "div:nth-child(5)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "buttonLink",
+                  "selector": "div:nth-child(6)>div:nth-child(1)>p>a[href]"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Video",
+          "id": "video",
+          "model": "video",
+          "plugins": {
+            "da": {
+              "rows": 1,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "videoUrl",
+                  "selector": "div>div>p>a[href]"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

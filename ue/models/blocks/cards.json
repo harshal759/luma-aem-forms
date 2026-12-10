@@ -1,0 +1,127 @@
+{
+  "definitions": [
+    {
+      "title": "Cards",
+      "id": "cards",
+      "filter": "cards",
+      "plugins": {
+        "da": {
+          "rows": 0,
+          "columns": 0
+        }
+      }
+    },
+    {
+      "title": "Card",
+      "id": "card",
+      "model": "card",
+      "plugins": {
+        "da": {
+          "rows": 1,
+          "columns": 4,
+          "fields": [
+            { "name": "image", "selector": "div:nth-child(1)>picture>img[src]" },
+            { "name": "imageAlt", "selector": "div:nth-child(1)>picture>img[alt]" },
+            { "name": "text", "selector": "div:nth-child(2)" },
+            { "name": "position", "selector": "div:nth-child(3)>p" },
+            { "name": "ctaStyle", "selector": "div:nth-child(4)>p" }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "card",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Image Alt",
+          "multi": false
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
+        },
+        {
+          "component": "select",
+          "name": "position",
+          "label": "Image Position",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Image Top",
+              "value": "image-top"
+            },
+            {
+              "name": "Image Right",
+              "value": "image-right"
+            },
+            {
+              "name": "Image Left",
+              "value": "image-left"
+            },
+            {
+              "name": "Image Bottom",
+              "value": "image-bottom"
+            },
+            {
+              "name": "Teaser Overlay",
+              "value": "teaser-overlay"
+            },
+            {
+              "name": "Teaser Card",
+              "value": "teaser-card"
+            }
+          ],
+          "value": "image-top"
+        },
+        {
+          "component": "select",
+          "name": "ctaStyle",
+          "label": "CTA Style",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "Button",
+              "value": "cta-button"
+            },
+            {
+              "name": "Button Secondary",
+              "value": "cta-button-secondary"
+            },
+            {
+              "name": "Button Dark",
+              "value": "cta-button-dark"
+            }
+          ],
+          "value": "default"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards",
+      "components": [
+        "card"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1031 @@
+/*
+ * Luma theme for the AEM Forms block.
+ *
+ * blocks/form/form.css is the out of the box block CSS and is not edited, and
+ * styles/aem-form-overrides.css adds the generic pieces on top of it. This file is the only place
+ * that knows about the Luma look and the Luma page layouts. It is active when the page metadata
+ * theme is luma-theme (the body gets that class).
+ *
+ *   1. the Luma look, for every form: it sets the block's own --form-* variables (and the site
+ *      wide --dark-color and --link-color that the switch uses) on the form block itself, so the
+ *      rest of the site keeps its own values
+ *   2. the page layouts, for pages that use a block variant such as "Form (sign-in)"; the
+ *      variant name becomes a class on the block
+ *   3. classes an author can put on a field in the AEM form (CSS class): heading-sm,
+ *      heading-lg, heading-xl and button-row
+ *
+ * Where fields sit inside a form is not decided here: the author sets Column Span on each field
+ * (col-6, col-4 ...). The one exception is the transitional section for the checkout form,
+ * see the comment there.
+ */
+
+/* ---- 1. the Luma look, for every form ---- */
+
+body.luma-theme .form {
+  --form-field-vert-gap: 21px;
+  --form-field-horz-gap: 16px;
+  --form-label-color: #334155;
+  --form-label-font-size: 15px;
+  --form-label-font-weight: 500;
+  --form-input-border-color: #cbd5e1;
+  --form-input-padding: 12px 16px;
+  --form-input-font-size: 15px;
+  --form-input-background-color: #fff;
+  --form-button-padding: 16px 60px;
+  --form-button-font-size: 15px;
+  --form-button-border: 0;
+  --form-radius: 6px;
+  --form-button-radius: 4px;
+
+  --dark-color: #ccc;
+  --link-color: #2874f0;
+}
+
+body.luma-theme main .form input[type='text'],
+body.luma-theme main .form input[type='email'],
+body.luma-theme main .form input[type='tel'],
+body.luma-theme main .form input[type='password'],
+body.luma-theme main .form select {
+  height: 50px;
+  color: #1e293b;
+}
+
+body.luma-theme main .form input[type='text']:hover,
+body.luma-theme main .form input[type='email']:hover,
+body.luma-theme main .form input[type='tel']:hover,
+body.luma-theme main .form input[type='password']:hover,
+body.luma-theme main .form select:hover {
+  border-color: #94a3b8;
+}
+
+body.luma-theme main .form input[type='text']:focus,
+body.luma-theme main .form input[type='email']:focus,
+body.luma-theme main .form input[type='tel']:focus,
+body.luma-theme main .form input[type='password']:focus,
+body.luma-theme main .form select:focus {
+  border: 1px solid #94a3b8;
+}
+
+/* ---- 2. page layouts, one block per block variant ---- */
+
+/* join-us: the Luma+ "Become a member" banner, image behind and the form on the right 70% */
+
+body.luma-theme main .section:has(.form.join-us) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 321px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+body.luma-theme main .section:has(.form.join-us) > .default-content-wrapper {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.luma-theme main .section:has(.form.join-us) > .default-content-wrapper p {
+  margin: 0;
+  height: 100%;
+}
+
+body.luma-theme main .section:has(.form.join-us) > .default-content-wrapper picture,
+body.luma-theme main .section:has(.form.join-us) > .default-content-wrapper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.luma-theme main .section:has(.form.join-us) > .form-wrapper {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 70%;
+  width: 70%;
+  max-width: 70%;
+  min-width: 0;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+body.luma-theme main .form.join-us {
+  --form-field-vert-gap: 37px;
+  --form-field-horz-gap: 2rem;
+  --form-label-color: #333;
+  --form-label-font-size: 14px;
+  --form-input-border-color: #d8d8d8;
+  --form-input-padding: 0 1rem;
+  --form-input-font-size: 16px;
+  --form-radius: 0;
+  --form-button-padding: 0.9rem 2rem;
+  --form-button-radius: 0;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+body.luma-theme main .form.join-us form {
+  width: 100%;
+  max-width: none;
+  padding: 20px;
+}
+
+body.luma-theme main .form.join-us form > .field-wrapper.plain-text-wrapper {
+  margin-bottom: -16px;
+  text-align: center;
+}
+
+body.luma-theme main .form.join-us .plain-text-wrapper h2 {
+  margin: 0;
+  color: #1a1a1a;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+body.luma-theme main .form.join-us label {
+  display: block;
+  margin: 0 0 1px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+body.luma-theme main .form.join-us input[type='text'],
+body.luma-theme main .form.join-us input[type='email'],
+body.luma-theme main .form.join-us input[type='tel'] {
+  height: 38px;
+  border-width: 2px;
+  color: #2f3138;
+}
+
+body.luma-theme main .form.join-us input[type='text']:hover,
+body.luma-theme main .form.join-us input[type='email']:hover,
+body.luma-theme main .form.join-us input[type='tel']:hover,
+body.luma-theme main .form.join-us input[type='text']:focus,
+body.luma-theme main .form.join-us input[type='email']:focus,
+body.luma-theme main .form.join-us input[type='tel']:focus {
+  border: 2px solid #bdbdbd;
+}
+
+body.luma-theme main .form.join-us form > .field-wrapper.submit-wrapper {
+  margin-top: -5px;
+  text-align: left;
+}
+
+body.luma-theme main .form.join-us .submit-wrapper button {
+  min-width: 120px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (width <= 768px) {
+  body.luma-theme main .section:has(.form.join-us) > .form-wrapper {
+    flex-basis: 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body.luma-theme main .form.join-us form {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  body.luma-theme main .form.join-us form > .field-wrapper {
+    grid-column: 1 / -1;
+  }
+}
+
+/* create-account: a centered 820px column */
+
+body.luma-theme main .section:has(.form.create-account) {
+  padding: 114px 0 60px;
+}
+
+body.luma-theme main .section:has(.form.create-account) > .form-wrapper {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.luma-theme main .form.create-account {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.luma-theme main .form.create-account form {
+  width: 100%;
+  padding: 0;
+}
+
+body.luma-theme main .form.create-account .plain-text-wrapper h2 {
+  margin: 0 0 16px;
+  color: #1e293b;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+body.luma-theme main .form.create-account form > .field-wrapper.submit-wrapper {
+  margin-top: 19px;
+}
+
+@media (width <= 600px) {
+  body.luma-theme main .section:has(.form.create-account) > .form-wrapper {
+    padding: 0 16px;
+  }
+
+  body.luma-theme main .form.create-account .plain-text-wrapper h2 {
+    font-size: 28px;
+  }
+}
+
+/* sign-in: the picture on the left and a white card on the right */
+
+body.luma-theme main .section:has(.form.sign-in) {
+  display: flex;
+  align-items: flex-start;
+  max-width: none;
+  margin: 0;
+  padding: 24px 0 0;
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper {
+  flex: 0 0 40%;
+  max-width: 40%;
+  margin: 0;
+  padding: 0;
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper p {
+  margin: 0;
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper picture,
+body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper img {
+  display: block;
+  width: 100%;
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .form-wrapper {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 24px;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.luma-theme main .form.sign-in {
+  --form-input-padding: 14px 16px;
+  --form-button-padding: 16px 32px;
+  --form-button-radius: 6px;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  margin: 60px auto;
+  padding: 60px 40px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+}
+
+body.luma-theme main .form.sign-in form {
+  display: block;
+  max-width: none;
+  padding: 0;
+}
+
+body.luma-theme main .form.sign-in form > .field-wrapper {
+  margin: 0 0 16px;
+}
+
+body.luma-theme main .form.sign-in .plain-text-wrapper {
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+body.luma-theme main .form.sign-in .plain-text-wrapper h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+body.luma-theme main .form.sign-in label {
+  display: inline-block;
+  margin: 0;
+}
+
+body.luma-theme main .form.sign-in .field-wrapper[data-required='true'] > label::after {
+  content: ' *';
+  color: #ef4444;
+  font-weight: 600;
+}
+
+body.luma-theme main .form.sign-in input[type='text'],
+body.luma-theme main .form.sign-in input[type='email'],
+body.luma-theme main .form.sign-in input[type='password'] {
+  height: auto;
+  margin: 6px 0 0;
+  transition: all 0.2s ease;
+}
+
+body.luma-theme main .form.sign-in input[type='text']:focus,
+body.luma-theme main .form.sign-in input[type='email']:focus,
+body.luma-theme main .form.sign-in input[type='password']:focus {
+  border-color: #2874f0;
+  box-shadow: 0 0 0 3px rgb(40 116 240 / 10%);
+}
+
+body.luma-theme main .form.sign-in form > .field-wrapper.submit-wrapper {
+  margin: 24px 0 0;
+}
+
+body.luma-theme main .form.sign-in .submit-wrapper button {
+  width: 100%;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgb(40 116 240 / 20%);
+  transition: all 0.2s ease;
+}
+
+body.luma-theme main .form.sign-in .submit-wrapper button:hover {
+  box-shadow: 0 4px 12px rgb(40 116 240 / 30%);
+}
+
+/* the "or" divider and the Create an account button under Sign in (a plain-text field, the rich text makes a p inside a p) */
+body.luma-theme main .form.sign-in .field-alt-link {
+  margin-top: 28px;
+}
+
+body.luma-theme main .form.sign-in .field-alt-link p {
+  margin: 0;
+}
+
+body.luma-theme main .form.sign-in .field-alt-link p p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 16px;
+  color: var(--dark-color-opacity, #666);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+body.luma-theme main .form.sign-in .field-alt-link p p:first-child::before,
+body.luma-theme main .form.sign-in .field-alt-link p p:first-child::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--light-color, #d9d9d9);
+}
+
+body.luma-theme main .form.sign-in .field-alt-link a:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 32px;
+  border: 2px solid var(--link-color);
+  border-radius: 4px;
+  color: var(--link-color);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+body.luma-theme main .form.sign-in .field-alt-link a::after {
+  content: none;
+}
+
+body.luma-theme main .form.sign-in .field-alt-link a:hover {
+  background: var(--link-color);
+  color: var(--background-color);
+}
+
+@media (width <= 768px) {
+  body.luma-theme main .section:has(.form.sign-in) {
+    display: block;
+    padding-top: 0;
+  }
+
+  body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper {
+    max-width: none;
+  }
+
+  body.luma-theme main .section:has(.form.sign-in) > .form-wrapper {
+    padding: 0 20px;
+  }
+
+  body.luma-theme main .form.sign-in {
+    margin: 40px auto;
+    padding: 40px 24px;
+    border-radius: 8px;
+  }
+
+  body.luma-theme main .form.sign-in .plain-text-wrapper h2 {
+    font-size: 28px;
+  }
+}
+
+/* checkout: three columns */
+
+body.luma-theme main .section:has(.form.checkout) > .form-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 40px;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.luma-theme main .form.checkout {
+  --form-field-vert-gap: 0;
+  --form-label-color: #333;
+  --form-label-font-size: 14px;
+  --form-label-font-weight: 400;
+  --form-input-border-color: #d9d9d9;
+  --form-input-padding: 10px 14px;
+  --form-input-font-size: 16px;
+  --form-radius: 0;
+  --form-button-padding: 12px 22px;
+  --form-button-radius: 0;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+body.luma-theme main .form.checkout form {
+  align-items: start;
+  padding: 0;
+}
+
+body.luma-theme main .form.checkout .field-wrapper:not(.checkbox-wrapper) > label {
+  margin: 0 0 5px;
+}
+
+body.luma-theme main .form.checkout fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+body.luma-theme main .form.checkout fieldset > legend {
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+body.luma-theme main .form.checkout input[type='text'],
+body.luma-theme main .form.checkout input[type='email'],
+body.luma-theme main .form.checkout input[type='tel'],
+body.luma-theme main .form.checkout select {
+  height: 42px;
+  margin: 4px 0 0;
+  color: #333;
+  line-height: 1.3;
+}
+
+body.luma-theme main .form.checkout input[type='text']:focus,
+body.luma-theme main .form.checkout input[type='email']:focus,
+body.luma-theme main .form.checkout input[type='tel']:focus,
+body.luma-theme main .form.checkout select:focus {
+  border-color: #999;
+}
+
+/* radios: the dot first, then the label */
+body.luma-theme main .form.checkout .radio-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+body.luma-theme main .form.checkout .radio-wrapper input[type='radio'] {
+  width: 15px;
+  height: 15px;
+  max-width: none;
+  margin: 0;
+  accent-color: #444;
+}
+
+body.luma-theme main .form.checkout .radio-wrapper label {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+/* switches in the checkout are smaller than elsewhere */
+body.luma-theme main .form.checkout .checkbox-wrapper.switch input {
+  width: 34px;
+  height: 20px;
+  background: #c7c7c7;
+}
+
+body.luma-theme main .form.checkout .checkbox-wrapper.switch input:checked {
+  background: #3273de;
+}
+
+body.luma-theme main .form.checkout .checkbox-wrapper.switch label {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+body.luma-theme main .form.checkout .submit-wrapper button {
+  box-sizing: border-box;
+  display: inline-block;
+  border: 1px solid #3273de;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+/* ---- 3. classes for a field's CSS class in the AEM form ---- */
+
+/* heading-sm and heading-lg: sizes for the group headings inside a form. The two create-account
+   headings are also matched by field name until the CSS class is set on them in the AEM form. */
+
+body.luma-theme main .form .plain-text-wrapper.heading-sm :is(h2, h3),
+body.luma-theme main .form.create-account .field-communication-heading :is(h2, h3) {
+  margin: 25px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+body.luma-theme main .form .plain-text-wrapper.heading-lg :is(h2, h3),
+body.luma-theme main .form.create-account .field-know-you-better :is(h2, h3) {
+  margin: 37px 0 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* heading-xl: a large centered form title */
+
+body.luma-theme main .form .plain-text-wrapper.heading-xl {
+  text-align: center;
+}
+
+body.luma-theme main .form .plain-text-wrapper.heading-xl :is(h2, h3) {
+  font-size: 29.6px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+/* ---- 4. transitional: placing the checkout fields by field name ----
+   The AEM checkout form is one flat list of fields, so its three columns (personal information |
+   payment and shipping | account) are placed here by field name on a 14 column grid, and the
+   group headings and the group order are styled by field name too. This is the only CSS in the
+   AEM files that names fields. It goes away once the checkout form is authored with three panels
+   (Column Span 5, 4 and 3, the middle panel holding payment and shipping), a Column Span of 12 on
+   the title and on the button row, and the CSS classes heading-xl on the title; the 12 column
+   grid of the block then places everything, as in the sheet version. */
+
+body.luma-theme main .form.checkout form {
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 0;
+}
+
+:where(main .form.checkout form > .field-wrapper) {
+  grid-column: 1 / span 6;
+}
+
+body.luma-theme main .form.checkout form .field-heading-checkout {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: 44px;
+  text-align: center;
+}
+
+body.luma-theme main .form.checkout form .field-heading-checkout h2 {
+  margin: 0;
+  font-size: 29.6px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+body.luma-theme main .form.checkout form .field-heading-personal {
+  grid-column: 1 / span 6;
+  grid-row: 2;
+}
+
+body.luma-theme main .form.checkout form .field-person-name-firstname {
+  grid-column: 1 / span 3;
+  grid-row: 3;
+}
+
+body.luma-theme main .form.checkout form .field-person-name-lastname {
+  grid-column: 4 / span 3;
+  grid-row: 3;
+}
+
+body.luma-theme main .form.checkout form .field-personalemail-address {
+  grid-column: 1 / span 3;
+  grid-row: 4;
+}
+
+body.luma-theme main .form.checkout form .field-mobilephone-number {
+  grid-column: 4 / span 3;
+  grid-row: 4;
+}
+
+body.luma-theme main .form.checkout form .field-homeaddress-street1 {
+  grid-column: 1 / span 6;
+  grid-row: 5;
+}
+
+body.luma-theme main .form.checkout form .field-homeaddress-city {
+  grid-column: 1 / span 2;
+  grid-row: 6;
+}
+
+body.luma-theme main .form.checkout form .field-homeaddress-postalcode {
+  grid-column: 3 / span 2;
+  grid-row: 6;
+}
+
+body.luma-theme main .form.checkout form .field-homeaddress-country {
+  grid-column: 5 / span 2;
+  grid-row: 6;
+}
+
+body.luma-theme main .form.checkout form .field-paymenttype {
+  grid-column: 7 / span 4;
+  grid-row: 2 / span 2;
+  margin-left: 24px;
+}
+
+body.luma-theme main .form.checkout form .field-commerce-shipping-shippingmethod {
+  grid-column: 7 / span 4;
+  grid-row: 4 / span 2;
+  margin-left: 24px;
+}
+
+body.luma-theme main .form.checkout form .field-heading-account {
+  grid-column: 11 / span 4;
+  grid-row: 2;
+  margin-left: 24px;
+}
+
+body.luma-theme main .form.checkout form .field-joinlumaloyaltyconsent {
+  grid-column: 11 / span 4;
+  grid-row: 3;
+  margin-left: 24px;
+}
+
+body.luma-theme main .form.checkout form .field-createaccountconsent {
+  grid-column: 11 / span 4;
+  grid-row: 4;
+  margin-left: 24px;
+}
+
+body.luma-theme main .form.checkout form .field-heading-personal h3,
+body.luma-theme main .form.checkout form .field-heading-account h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* Back to cart and Continue */
+body.luma-theme main .form.checkout form .field-back-to-cart {
+  grid-column: 1 / span 7;
+  grid-row: 7;
+  margin: 48px 0 0;
+  text-align: right;
+}
+
+body.luma-theme main .form.checkout form .field-back-to-cart p {
+  margin: 0;
+}
+
+body.luma-theme main .form.checkout form .field-back-to-cart a {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 12px 22px;
+  border: 1px solid #cfcfcf;
+  background: #fff;
+  color: #333;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* the site wide arrow that follows links would widen Back and push it out of line with Continue */
+body.luma-theme main .form.checkout form .field-back-to-cart a::after {
+  content: none;
+}
+
+body.luma-theme main .form.checkout form .field-back-to-cart a:hover {
+  background: #f7f7f7;
+}
+
+body.luma-theme main .form.checkout form > .field-wrapper.submit-wrapper {
+  grid-column: 8 / span 7;
+  grid-row: 7;
+  margin: 48px 0 0 5px;
+}
+
+@media (width <= 1100px) {
+  body.luma-theme main .form.checkout form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.luma-theme main .form.checkout form > .field-wrapper[class] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-left: 0;
+  }
+
+  body.luma-theme main .form.checkout form .field-back-to-cart,
+  body.luma-theme main .form.checkout form > .field-wrapper.submit-wrapper {
+    margin-top: 16px;
+    text-align: left;
+  }
+}
+
+@media (width <= 767px) {
+  body.luma-theme main .section:has(.form.checkout) > .form-wrapper {
+    padding: 0 16px 32px;
+  }
+
+  body.luma-theme main .form.checkout form {
+    display: block;
+  }
+
+  body.luma-theme main .form.checkout form .field-heading-checkout {
+    margin-bottom: 32px;
+  }
+}
+
+/*
+ * Space above a form section. styles.css gives every form section a 90px top margin, which suits
+ * the create-account page (its padding is set above) but stacks on the section's own spacing on
+ * the sign-in and checkout pages and the join-us section on Luma+. Taken back for every form
+ * section except create-account.
+ */
+:root:not(.adobe-ue-edit, .adobe-ue-preview) body.luma-theme main > .section:has(> .form-wrapper):not(:has(.form.create-account)) {
+  margin-top: 0;
+}
+
+/* ---- the rest of the Luma site: heroes, buttons, split banner, blog stories (not part of a form) ----
+ * styles.css is not edited for these: it right-aligns the text of every hero and sizes every button the
+ * same, so the rules below put each hero variant and each button back to how luma.adobedemosystem.com
+ * shows them. A section gets its layout from the Style value of its section metadata, which becomes a
+ * class on the section (feature-support, luma-blog-cards, luma-split-banner ...). */
+
+/* ---- 4. hero text follows the variant ---- */
+
+/* text-left: the text box sits on the left of the image, its text and button are left aligned */
+body.luma-theme main .hero-container .hero.image-background-text-left div:nth-child(2) :is(h1, h2, h3, h4, h5, h6, p) {
+  text-align: left;
+}
+
+body.luma-theme main .hero-container .hero.image-background-text-left div:nth-child(2) a {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+/* image-left and image-right: the text next to the image is centered */
+body.luma-theme main .hero-container .hero:is(.image-left, .image-right) div:nth-child(2) :is(h1, h2, h3, h4, h5, h6, p) {
+  text-align: center;
+}
+
+body.luma-theme main .hero-container .hero:is(.image-left, .image-right) div:nth-child(2) li {
+  text-align: left;
+}
+
+body.luma-theme main .hero-container .hero.image-right div:nth-child(2) h2 {
+  color: #3c46d3;
+}
+
+body.luma-theme main .hero-container .hero:is(.image-left, .image-right) picture img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+/* ---- 5. buttons in a hero and in the cards of a feature-support section ---- */
+
+body.luma-theme main .hero-container .hero div:nth-child(2) a,
+body.luma-theme main .section.feature-support .cards-card-body a {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+body.luma-theme main .section.feature-support .cards-card-body a {
+  padding: 14px 24px;
+}
+
+/* room above and below the button of a hero, as on the Luma site */
+body.luma-theme main .hero-container .hero div:nth-child(2) p.button-container {
+  padding: 10px 0 16px;
+}
+
+/* ---- 6. luma-split-banner: benefits table on the left (70%), photo on the right (30%) ---- */
+
+/* The section holds two images, one per paragraph, in that order. They stay side by side on a phone. */
+body.luma-theme main .section.luma-split-banner > .default-content-wrapper {
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: 24px;
+  align-items: start;
+  padding: 0;
+}
+
+body.luma-theme main .section.luma-split-banner > .default-content-wrapper > p {
+  margin: 0;
+}
+
+body.luma-theme main .section.luma-split-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- 7. phone ---- */
+
+@media (width < 768px) {
+  body.luma-theme main .section.luma-split-banner > .default-content-wrapper {
+    gap: 12px;
+  }
+
+  /* a hero with the image above the text is as tall as its content, not a fixed 500px, so the next hero does not overlap it */
+  body.luma-theme main .hero-container .hero:is(.image-left, .image-right) {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+
+  body.luma-theme main .hero-container .hero:is(.image-left, .image-right) picture img {
+    height: 250px;
+  }
+
+  body.luma-theme main .hero-container .hero:is(.image-left, .image-right) div:nth-child(2) {
+    padding: 0 40px;
+  }
+}
+
+/* ---- blog story pages: the article text under the hero is as wide as the hero image and sits flush with it ---- */
+
+body.luma-theme main .section.hero-container:has(> .default-content-wrapper) {
+  margin-bottom: 0;
+}
+
+body.luma-theme main .section.hero-container > .default-content-wrapper {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* styles.css zeroes the top margin of the first paragraph of the first section; on the blog story pages that is the bold line under the hero image, which keeps the 0.8em every paragraph has */
+body.luma-theme main .section.hero-container > .default-content-wrapper > p:first-child {
+  margin-top: 0.8em;
+}
+
+/* ---- Product blocks: category-products-lister, product-detail ---- */
+
+/* these selectors target other elements than the form rules above, so their order does not matter */
+/* stylelint-disable no-descending-specificity */
+
+body.luma-theme .category-products-lister,
+body.luma-theme .product-detail {
+  --product-text-color: #212529;
+  --product-muted-color: #6c757d;
+  --product-button-bg: #212529;
+  --product-button-text: #fff;
+  --product-button-hover-bg: #000;
+  --product-button-radius: 2px;
+  --product-card-radius: 0;
+  --product-card-border: none;
+}
+
+/* Section around a lister: centered heading and an outlined "all products" link, as on Luma */
+body.luma-theme .category-products-lister-container > .default-content-wrapper {
+  text-align: center;
+}
+
+body.luma-theme .category-products-lister-container > .default-content-wrapper p > a:only-child {
+  display: inline-flex;
+  padding: 14px 24px;
+  border: 1.6px solid #d7d7d7;
+  background: #fff;
+  color: #2f3138;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+body.luma-theme .category-products-lister-container > .default-content-wrapper p > a:only-child:hover {
+  border-color: #2f3138;
+}
+
+/* cards.css draws a line after paragraphs in a cards section; /en/men has cards in the same section */
+body.luma-theme .category-products-lister-container > .default-content-wrapper p > a:only-child::after,
+body.luma-theme .category-products-lister-container.cards-container > .default-content-wrapper > p::after {
+  content: none;
+}
+
+/* ---- Header cart icon and badge (blocks/header/header.js addCartIcon) ---- */
+
+body.luma-theme header nav .nav-tools .cart-icon {
+  display: inline-flex;
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  overflow: visible;
+  border-radius: 4px;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" fill="%23000"><ellipse cx="10.445" cy="31.143" rx="2.667" ry="2.917"/><ellipse cx="25.778" cy="31.143" rx="2.667" ry="2.917"/><path d="M29.326,24H10.469l.762-2.6H28a1.331,1.331,0,0,0,1.307-1.071L33.974,7.66a1.334,1.334,0,0,0-1.308-1.595H32.54v-.03H6.5l-1.289-3.5A1.335,1.335,0,0,0,3.889,1.4H1.333a1.334,1.334,0,0,0,0,2.667H2.739L8.667,20,7.373,25.075A1.569,1.569,0,0,0,8.667,27H29.333a1.589,1.589,0,0,0,1.334-1.6A1.4,1.4,0,0,0,29.326,24ZM7.529,8.835H30.6l-3.693,9.9H11.174Z"/></svg>') no-repeat center / 20px 20px;
+  transition: background-color 0.3s ease;
+}
+
+body.luma-theme header nav .nav-tools .cart-icon::after {
+  content: none;
+}
+
+body.luma-theme header nav .nav-tools .cart-icon:hover {
+  background-color: #e8e8e8;
+}
+
+body.luma-theme header nav .nav-tools .cart-badge {
+  display: flex;
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 2px 4px;
+  border-radius: 9px;
+  background-color: #f00;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.luma-theme header nav .nav-tools .cart-badge[hidden] {
+  display: none;
+}
+
+/* the cart icon adds one more tool, so phones get a smaller gap to keep Sign In on screen */
+@media (width < 600px) {
+  body.luma-theme header nav .nav-tools .default-content-wrapper {
+    gap: 8px;
+  }
+
+  body.luma-theme header nav .nav-tools .cart-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* stylelint-enable no-descending-specificity */

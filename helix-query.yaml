@@ -1,0 +1,80 @@
+version: 1
+
+indices:
+  site:
+    include:
+      - '/en/**'
+    exclude:
+      - '/en/nav'
+      - '/en/footer'
+      - '/en/search'
+      - '/en/**/nav'
+      - '/en/**/footer'
+      # pages that are not content a visitor searches for
+      - '/en/brand-concierge'
+      - '/en/cart'
+      - '/en/checkout'
+      - '/en/checkout-aem'
+      - '/en/order-confirmation'
+      - '/en/order-summary'
+      - '/en/feedback'
+      - '/en/product'
+      - '/en/registration'
+      - '/en/registration-aem'
+      - '/en/sign-in'
+      - '/en/sign-in-aem'
+      - '/en/aem-form-test'
+      - '/en/luma-plus-aem'
+      - '/en/men-products'
+      - '/en/women-products'
+      - '/en/gear-products'
+      - '/en/yoga-products'
+    target: /en/query-index.json
+    properties:
+      title:
+        select: head > meta[property="og:title"]
+        value: attribute(el, "content")
+      description:
+        select: head > meta[name="description"]
+        value: attribute(el, "content")
+      image:
+        select: head > meta[property="og:image"]
+        value: attribute(el, "content")
+      lastModified:
+        select: none
+        value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
+      robots:
+        select: head > meta[name="robots"]
+        value: attribute(el, "content")
+  product:
+    include:
+      - '/products-structured-content/**'
+    target:  /products-structured-content/query-index.json
+    properties:
+      id:
+        select: div > div > div:has(#id) > div:last-child
+        value: textContent(el)
+      sku:
+        select: div > div > div:has(#sku) > div:last-child
+        value: textContent(el)
+      name:
+        select: div > div > div:has(#name) > div:last-child
+        value: textContent(el)
+      price:
+        select: div > div > div:has(#price) > div:last-child
+        value: textContent(el)
+      category:
+        select: div > div > div:has(#category) > div:last-child
+        value: textContent(el)
+      image:
+        select: head > meta[property="og:image"]
+        value: attribute(el, "content")
+      imageAlt:
+        select: div > div > div:has(#alt) > div:last-child
+        value: textContent(el)
+      description:
+        select: head > meta[name="description"]
+        value: attribute(el, "content")
+      lastModified:
+        select: none
+        value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")

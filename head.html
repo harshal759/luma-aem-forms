@@ -1,0 +1,30 @@
+<meta
+  http-equiv="Content-Security-Policy"
+  content="script-src 'nonce-aem' 'strict-dynamic' 'unsafe-inline' http: https:; base-uri 'self'; object-src 'none';"
+  move-to-http-header="true"
+>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- Adobe Experience Platform Launch: the script URL comes from the `launch` key in /placeholders.json -->
+<script nonce="aem">
+  (function loadLaunch() {
+    const script = document.createElement('script');
+    fetch('/placeholders.json')
+      .then((resp) => (resp.ok ? resp.json() : Promise.reject(new Error(`HTTP ${resp.status}`))))
+      .then((json) => {
+        const row = (json.data || []).find((r) => String(r.Key).toLowerCase() === 'launch');
+        if (!row || !row.Text) throw new Error('"launch" key missing in /placeholders.json');
+        script.src = row.Text;
+        script.async = true;
+        script.onload = () => {
+          window._launchReady = true;
+          document.dispatchEvent(new CustomEvent('launchReady'));
+        };
+        document.head.appendChild(script);
+      })
+      // eslint-disable-next-line no-console
+      .catch((e) => console.warn('[launch] not loaded:', e.message));
+  }());
+</script>
+<script nonce="aem" src="/scripts/aem.js" type="module"></script>
+<script nonce="aem" src="/scripts/scripts.js" type="module"></script>
+<link rel="stylesheet" href="/styles/styles.css"/>

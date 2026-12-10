@@ -1,0 +1,200 @@
+/*
+ * Generic overrides for the AEM Forms block.
+ *
+ * blocks/form/form.css is the out of the box block CSS (the POC / adaptive forms block) and is
+ * not edited. This file loads next to it (from head.html) and adds what the Luma forms need on
+ * top of it. It names no form, no field and no site.
+ *
+ * Layout is the block's own: the form is a 12 column grid and the author places a field with
+ * Column Span in the field's properties (the block adds the class col-1 ... col-12). First name
+ * and last name side by side are 6 and 6, email and phone 8 and 4, an address is 12. A panel
+ * takes a Column Span the same way, so groups of fields can sit next to each other.
+ * CSS classes set on a field in the AEM form (Style, CSS class) land on the field wrapper, so
+ * the theme can offer classes such as heading-sm, heading-lg, heading-xl and button-row.
+ *
+ * Look comes from the block's own --form-* variables and the site wide variables, which the
+ * theme file (styles/luma-theme.css) sets. The only variables added here are
+ * --form-radius and --form-button-radius, for the rounded corners.
+ *
+ * The selectors start with "main" so they win over the block CSS whatever the load order.
+ */
+
+:root {
+  --form-radius: 4px; /* text fields and selects */
+  --form-button-radius: 4px;
+}
+
+/* ---- markup cleanup ---- */
+
+/* the block puts the form inside the paragraph of the link the author pasted */
+main .form > div,
+main .form > div > div,
+main .form > div > div > p {
+  margin: 0;
+  padding: 0;
+}
+
+main .form .plain-text-wrapper p {
+  margin: 0;
+}
+
+main .form form > .form-message {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+main .form form > .field-wrapper {
+  min-width: 0;
+}
+
+/* ---- text fields and selects: size and corners, the block sets the rest ---- */
+
+main .form input[type='text'],
+main .form input[type='email'],
+main .form input[type='tel'],
+main .form input[type='password'],
+main .form select {
+  box-sizing: border-box;
+  max-width: none;
+  margin: 0;
+  border-radius: var(--form-radius);
+  box-shadow: none;
+}
+
+main .form input[type='text']:focus,
+main .form input[type='email']:focus,
+main .form input[type='tel']:focus,
+main .form input[type='password']:focus,
+main .form select:focus {
+  outline: none;
+}
+
+/* ---- switches: a checkbox with the switch variant is drawn as a switch ---- */
+
+main .form .checkbox-wrapper.switch {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+
+main .form .checkbox-wrapper.switch input {
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dark-color);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+main .form .checkbox-wrapper.switch input::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--background-color);
+  transition: left 0.2s ease, transform 0.2s ease;
+}
+
+main .form .checkbox-wrapper.switch input:checked {
+  background: var(--link-color);
+}
+
+main .form .checkbox-wrapper.switch input:checked::before {
+  left: calc(100% - 2px);
+  transform: translateX(-100%);
+}
+
+main .form .checkbox-wrapper.switch label {
+  flex: 1 1 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* ---- buttons: the block colors a submit button, this gives it its shape ---- */
+
+main .form .submit-wrapper button {
+  justify-self: start;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border-radius: var(--form-button-radius);
+  line-height: 20px;
+  text-transform: uppercase;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+main .form .submit-wrapper button::after {
+  content: none;
+}
+
+/* ---- success popup (shown after a submit when the block has a success-message row) ---- */
+
+.form-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 40%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.form-success-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.form-success-popup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 90%;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: #0d7d4a;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+.form-success-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.form-success-icon::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  width: 8px;
+  height: 14px;
+  border: solid #0d7d4a;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.form-success-text {
+  margin: 0;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
