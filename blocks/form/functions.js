@@ -1,5 +1,7 @@
 import { buildDataLayerUpdatesFromData } from '../../scripts/form-data-layer.js';
 import { dispatchCustomEvent } from '../../scripts/custom-events.js';
+import { SUBMIT_TO_AEM } from './constant.js';
+import { submitSuccess } from './submit.js';
 
 /**
  * Get Full Name
@@ -352,7 +354,8 @@ function mapValue(value, pairs) {
 }
 
 /**
- * Pushes the data layer, sets the identity, fires the Launch event and submits the form.
+ * Pushes the data layer, sets the identity, fires the Launch event and submits the form
+ * (only posts to AEM Publish when SUBMIT_TO_AEM is true in constant.js).
  * @name trackSubmit Track and submit
  * @param {string} eventName
  * @param {string} email
@@ -369,7 +372,14 @@ function trackSubmit(eventName, email, globals) {
   setLaunchIdentity(email);
   fireLaunchEvent(eventName);
   showSuccessPopup(eventName);
-  globals.functions.submitForm(globals.functions.exportData(), true, 'multipart/form-data');
+  if (SUBMIT_TO_AEM) {
+    globals.functions.submitForm(globals.functions.exportData(), true, 'multipart/form-data');
+  } else {
+    // no POST: finish as a successful submit would (redirect or thank-you message)
+    const form = typeof document !== 'undefined'
+      && document.getElementById(globals.field?.$id)?.form;
+    if (form) submitSuccess({ payload: {} }, form);
+  }
   return true;
 }
 

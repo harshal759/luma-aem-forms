@@ -26,6 +26,10 @@ export const emailPattern = '([A-Za-z0-9][._]?)+[A-Za-z0-9]@[A-Za-z0-9]+(\.?[A-Z
 // POC: forms submit to AEM Publish (the aem.page origin only accepts GET).
 let submitBaseUrl = 'https://publish-p35437-e2207568.adobeaemcloud.com';
 
+// ponytail: false = AEM forms skip the POST to AEM Publish, like the DA form without a submit link.
+// The data layer, Launch event, popup, redirect and thank-you message still run. Set true to post.
+export const SUBMIT_TO_AEM = false;
+
 export const SUBMISSION_SERVICE = 'https://forms.adobe.com/adobe/forms/af/submit/';
 
 export function setSubmitBaseUrl(url) {
