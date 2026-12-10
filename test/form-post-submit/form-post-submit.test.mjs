@@ -27,7 +27,7 @@ globalThis.fetch = async (url, options) => {
 };
 
 const {
-  runPostSubmit, inferFormType, safeRedirect, withoutSensitive, toDataLayerShape, findEmail, isLoggedIn, getRegisteredUser,
+  runPostSubmit, inferFormType, signOut, safeRedirect, withoutSensitive, toDataLayerShape, findEmail, isLoggedIn, getRegisteredUser,
   REGISTERED_USER_KEY, CHECKOUT_STEP_KEY,
 } = await import('../../scripts/form-post-submit.js');
 
@@ -161,4 +161,18 @@ test('a registration is saved without an authored form-type, using the submit ev
   const user = getRegisteredUser();
   assert.equal(user.email, 'a@b.co');
   assert.ok(!JSON.stringify(user).includes('nope'));
+});
+
+test('sign-in tells the page and signing out removes only the signed-in flag', async () => {
+  const events = [];
+  window.dispatchEvent = (e) => events.push(e.type);
+  await runPostSubmit({ config: { 'form-type': 'registration' }, values: { 'personalEmail.address': 'a@b.co' } });
+  await runPostSubmit({ config: { 'form-type': 'sign-in' }, values: { 'personalEmail.address': 'a@b.co' } });
+  assert.ok(isLoggedIn());
+  assert.deepEqual(events, ['auth-changed']);
+  signOut();
+  assert.ok(!isLoggedIn());
+  assert.equal(getRegisteredUser().email, 'a@b.co');
+  assert.deepEqual(events, ['auth-changed', 'auth-changed']);
+  delete window.dispatchEvent;
 });

@@ -35,7 +35,9 @@ This is demo behaviour: there is no server, and **a password or card number is n
 Field names that count as data layer paths: a name with a dot (`person.name.firstName`) or a name that
 starts with `@` (`@paymentType`). Other names stay form-only.
 
-Helpers for other blocks: `isLoggedIn()`, `getRegisteredUser()`, `safeRedirect(path)`, `withoutSensitive(values)`.
+The header (`blocks/header/header.js`) shows a profile button with the first name and a Sign out menu instead of the Sign In link while `isLoggedIn()` is true, and follows sign-in and sign-out without a reload through the `auth-changed` event. `signOut()` removes the signed-in flag; the saved registration stays.
+
+Helpers for other blocks: `signOut()`, `isLoggedIn()`, `getRegisteredUser()`, `safeRedirect(path)`, `withoutSensitive(values)`.
 
 ## Where it is called
 

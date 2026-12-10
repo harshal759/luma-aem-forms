@@ -1,5 +1,8 @@
 import { fetchPlaceholders, getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+import {
+  AUTH_CHANGED_EVENT, getRegisteredUser, isLoggedIn, signOut,
+} from '../../scripts/form-post-submit.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -243,6 +246,69 @@ function addCartIcon(navTools) {
 }
 
 /**
+ * Shows a profile button (icon, first name, Sign out menu) in place of the Sign In link while the visitor
+ * is signed in, as on luma.adobedemosystem.com. The signed-in flag is set by scripts/form-post-submit.js,
+ * and the button follows the sign-in and sign-out without a reload.
+ * @param {Element} navTools The nav tools section
+ */
+function addUserProfile(navTools) {
+  const wrapper = navTools.querySelector('.default-content-wrapper') || navTools;
+  const signInLink = wrapper.querySelector('a[href*="sign-in"]');
+  const signInItem = signInLink?.closest('p, li') || signInLink;
+  let host = wrapper.querySelector('.user-profile-host');
+
+  const render = () => {
+    if (!isLoggedIn()) {
+      host?.remove();
+      host = null;
+      if (signInItem) signInItem.hidden = false;
+      return;
+    }
+    const firstName = window.getDataLayerProperty?.('person.name.firstName')
+      || getRegisteredUser()?.profile?.person?.name?.firstName
+      || 'User';
+    if (signInItem) signInItem.hidden = true;
+    if (!host) {
+      host = document.createElement('div');
+      host.className = 'user-profile-host';
+      if (signInItem) signInItem.after(host);
+      else wrapper.append(host);
+    }
+    host.innerHTML = `<div class="user-profile">
+      <button type="button" class="user-profile-btn" aria-haspopup="menu" aria-expanded="false">
+        <svg class="user-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        <span class="user-name"></span>
+      </button>
+      <div class="user-menu" role="menu"><button type="button" class="sign-out-btn" role="menuitem">Sign out</button></div>
+    </div>`;
+    const profile = host.querySelector('.user-profile');
+    const button = host.querySelector('.user-profile-btn');
+    host.querySelector('.user-name').textContent = firstName;
+    button.setAttribute('aria-label', `User menu for ${firstName}`);
+    const setOpen = (open) => {
+      profile.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    button.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!profile.classList.contains('open'));
+    });
+    host.querySelector('.sign-out-btn').addEventListener('click', () => {
+      signOut();
+      window.resetDataLayerToInitial?.();
+      window.location.href = '/';
+    });
+    document.addEventListener('click', (e) => { if (!profile.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  };
+
+  render();
+  window.addEventListener(AUTH_CHANGED_EVENT, render);
+  // the data layer can finish loading after the header, so the first name is read again then
+  document.addEventListener('dataLayerUpdated', () => { if (isLoggedIn()) render(); });
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
@@ -296,6 +362,7 @@ export default async function decorate(block) {
   if (navTools) {
     addSearch(navTools);
     addCartIcon(navTools);
+    addUserProfile(navTools);
   }
 
   // hamburger for mobile

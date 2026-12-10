@@ -25,6 +25,7 @@ import { setLaunchIdentity } from './aep-form.js';
 export const REGISTERED_USER_KEY = 'project_registered_user';
 export const LOGGED_IN_KEY = 'project_user_logged_in';
 export const CHECKOUT_STEP_KEY = 'checkout_shipping_step';
+export const AUTH_CHANGED_EVENT = 'auth-changed';
 
 // Never kept in storage, never sent to a webhook (the data layer is copied into every event).
 const SENSITIVE = /pass(word|wd|code)|pwd|cvv|cvc|card[-_.]?(number|no|num)|ssn|secret|token/i;
@@ -125,6 +126,15 @@ function registration(values, email) {
   return saved;
 }
 
+/** Tells the page the signed-in state changed (the header listens), without a Launch event. */
+function notifyAuthChanged() {
+  try {
+    window.dispatchEvent?.(new CustomEvent(AUTH_CHANGED_EVENT));
+  } catch (e) {
+    // nothing is listening
+  }
+}
+
 function signIn(values, email) {
   const local = storage('localStorage');
   local?.setItem(LOGGED_IN_KEY, 'true');
@@ -134,6 +144,13 @@ function signIn(values, email) {
   if (user?.profile && (!email || !user.email || user.email.toLowerCase() === email.toLowerCase())) {
     updateDataLayer(user.profile);
   }
+  notifyAuthChanged();
+}
+
+/** Signs the visitor out: removes the signed-in flag (the saved registration stays) and tells the page. */
+export function signOut() {
+  storage('localStorage')?.removeItem(LOGGED_IN_KEY);
+  notifyAuthChanged();
 }
 
 function checkout(values) {
