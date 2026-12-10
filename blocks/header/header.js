@@ -210,6 +210,39 @@ function addSearch(navTools) {
 }
 
 /**
+ * Adds the cart icon with an item count badge after the search, on Luma themed pages.
+ * The count is cart.productCount from the data layer (scripts/datalayer.js) and refreshes
+ * on every dataLayerUpdated event.
+ * @param {Element} navTools The nav tools section
+ */
+function addCartIcon(navTools) {
+  if (!document.body.classList.contains('luma-theme')) return;
+  const wrapper = navTools.querySelector('.default-content-wrapper') || navTools;
+  const lang = window.location.pathname.split('/')[1] || 'en';
+
+  const cartLink = document.createElement('a');
+  cartLink.href = `/${lang}/cart`;
+  cartLink.className = 'cart-icon';
+  cartLink.title = 'Shopping Cart';
+  const badge = document.createElement('span');
+  badge.className = 'cart-badge';
+  cartLink.append(badge);
+
+  const update = () => {
+    const count = window.getDataLayerProperty?.('cart')?.productCount || 0;
+    badge.textContent = count;
+    badge.hidden = count === 0;
+    cartLink.setAttribute('aria-label', `Shopping Cart (${count} items)`);
+  };
+  update();
+  document.addEventListener('dataLayerUpdated', update);
+
+  const search = wrapper.querySelector('.nav-search');
+  if (search) search.after(cartLink);
+  else wrapper.prepend(cartLink);
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
@@ -260,7 +293,10 @@ export default async function decorate(block) {
     }
   }
 
-  if (navTools) addSearch(navTools);
+  if (navTools) {
+    addSearch(navTools);
+    addCartIcon(navTools);
+  }
 
   // hamburger for mobile
   const hamburger = document.createElement('div');

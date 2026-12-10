@@ -495,7 +495,20 @@ function addRequestContextToForm(formDef) {
   }
 }
 
+/**
+ * Reads and removes the optional redirect row (redirect | /en/order-summary): the page to open
+ * after a successful submit. It wins over the redirect URL set in AEM.
+ */
+function takeRedirectRow(block) {
+  const row = [...block.children].find((r) => r.children.length === 2
+    && r.children[0].textContent.trim().toLowerCase() === 'redirect');
+  if (!row) return '';
+  row.remove();
+  return row.children[1].textContent.trim();
+}
+
 export default async function decorate(block) {
+  const redirect = takeRedirectRow(block);
   let container = block.querySelector('a[href]');
   let formDef;
   let pathname;
@@ -543,7 +556,7 @@ export default async function decorate(block) {
         form = await createFormForAuthoring(formDef);
       }
     }
-    form.dataset.redirectUrl = formDef.redirectUrl || '';
+    form.dataset.redirectUrl = redirect || formDef.redirectUrl || '';
     form.dataset.thankYouMsg = formDef.thankYouMsg || '';
     form.dataset.action = formDef.action || pathname?.split('.json')[0];
     form.dataset.source = source;
