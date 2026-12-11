@@ -1,5 +1,7 @@
 import { buildDataLayerUpdatesFromData } from '../../scripts/form-data-layer.js';
 import { dispatchCustomEvent } from '../../scripts/custom-events.js';
+import { SUBMIT_TO_AEM } from './constant.js';
+import { submitSuccess } from './submit.js';
 
 /**
  * Get Full Name
@@ -279,41 +281,6 @@ function setCreateAccountConsent(eventName, globals) {
   if (consent !== undefined) window.updateDataLayer({ createAccountConsent: consent });
 }
 
-const SUCCESS_LABELS = {
-  signIn: 'sign-in',
-  registration: 'account details',
-  checkout: 'order details',
-  formSubmit: 'form details',
-};
-
-/**
- * Temporary mockup message after a submit, to show the data reached the data layer and Launch.
- * Remove it, with the .form-success-* rules in aem-form-overrides.css, when the post submit
- * logic is built.
- * @private
- */
-function showSuccessPopup(eventName) {
-  const overlay = document.createElement('div');
-  overlay.className = 'form-success-overlay';
-  overlay.setAttribute('aria-live', 'polite');
-  const popup = document.createElement('div');
-  popup.className = 'form-success-popup';
-  const icon = document.createElement('span');
-  icon.className = 'form-success-icon';
-  icon.setAttribute('aria-hidden', 'true');
-  const text = document.createElement('p');
-  text.className = 'form-success-text';
-  text.textContent = `Success: ${SUCCESS_LABELS[eventName] || 'form details'} submitted and sent to AEP.`;
-  popup.append(icon, text);
-  overlay.append(popup);
-  document.body.append(overlay);
-  requestAnimationFrame(() => overlay.classList.add('visible'));
-  setTimeout(() => {
-    overlay.classList.remove('visible');
-    setTimeout(() => overlay.remove(), 300);
-  }, 3500);
-}
-
 /**
  * Saves one value in the page data layer, for values a form has no field for (such as the
  * form action). Put it before trackSubmit in a rule, so the Launch event carries the value.
@@ -352,7 +319,8 @@ function mapValue(value, pairs) {
 }
 
 /**
- * Pushes the data layer, sets the identity, fires the Launch event and submits the form.
+ * Pushes the data layer, sets the identity, fires the Launch event and submits the form
+ * (only posts to AEM Publish when SUBMIT_TO_AEM is true in constant.js).
  * @name trackSubmit Track and submit
  * @param {string} eventName
  * @param {string} email
@@ -368,8 +336,14 @@ function trackSubmit(eventName, email, globals) {
   setCreateAccountConsent(eventName, globals);
   setLaunchIdentity(email);
   fireLaunchEvent(eventName);
-  showSuccessPopup(eventName);
-  globals.functions.submitForm(globals.functions.exportData(), true, 'multipart/form-data');
+  if (SUBMIT_TO_AEM) {
+    globals.functions.submitForm(globals.functions.exportData(), true, 'multipart/form-data');
+  } else {
+    // no POST: finish as a successful submit would (redirect or thank-you message)
+    const form = typeof document !== 'undefined'
+      && document.getElementById(globals.field?.$id)?.form;
+    if (form) submitSuccess({ payload: {} }, form);
+  }
   return true;
 }
 

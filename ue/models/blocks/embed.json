@@ -1,0 +1,46 @@
+{
+  "definitions": [
+    {
+      "title": "Embed",
+      "id": "embed",
+      "model": "embed",
+      "plugins": {
+        "da": {
+          "rows": 1,
+          "columns": 1,
+          "fields": [
+            {
+              "name": "embedUrl",
+              "selector": "div>div>p>a[href]"
+            },
+            {
+              "name": "embedUrlText",
+              "selector": "div>div>p>a"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "embed",
+      "fields": [
+        {
+          "component": "text",
+          "name": "embedUrl",
+          "label": "Embed URL",
+          "description": "The video or social post to show, for example a YouTube, Vimeo or X link.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "name": "embedUrlText",
+          "label": "Embed URL Text",
+          "description": "Text of the link (hidden on the page). Keep it the same as the URL."
+        }
+      ]
+    }
+  ],
+  "filters": []
+}
