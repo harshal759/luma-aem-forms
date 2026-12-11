@@ -509,11 +509,11 @@ function takeRedirectRow(block) {
 
 /**
  * Reads and removes the optional post-submit rows (form-type, webhook, webhook-form-id, button-data,
- * redirect-delay), see scripts/form-post-submit.js. The form type is worked out from the form title
+ * redirect-delay, success-message), see scripts/form-post-submit.js. The form type is worked out from the form title
  * when it is not authored.
  */
 function takePostSubmitRows(block) {
-  const keys = ['form-type', 'webhook', 'webhook-form-id', 'button-data', 'redirect-delay'];
+  const keys = ['form-type', 'webhook', 'webhook-form-id', 'button-data', 'redirect-delay', 'success-message'];
   const config = {};
   [...block.children].forEach((row) => {
     const key = row.children.length === 2 ? row.children[0].textContent.trim().toLowerCase() : '';

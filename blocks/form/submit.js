@@ -3,22 +3,6 @@ import { runPostSubmit, showSuccessToast } from '../../scripts/form-post-submit.
 
 const ENABLE_SHEET_POST_SUBMIT = false;
 
-// What the AEM submit endpoint answers when no thank-you message is authored on the form
-const AEM_DEFAULT_THANK_YOU = /^thank you\.? you should receive an email confirmation from us soon\.?$/i;
-
-/**
- * The thank-you message authored on the AEM form, as plain text for the toast. The message AEM gives
- * back when none is authored is not a real message, so it is left out.
- */
-function authoredMessage(...candidates) {
-  const holder = document.createElement('div');
-  const found = candidates.map((html) => {
-    holder.innerHTML = html || '';
-    return holder.textContent.trim();
-  }).find((text) => text && !AEM_DEFAULT_THANK_YOU.test(text));
-  return found || '';
-}
-
 /**
  * The submitted values by field name, read before the form is reset. The ids AEM puts in front of
  * a radio group name (radiobutton-1a2b3c_paymentType) are removed so the names match the data layer.
@@ -35,14 +19,15 @@ export async function submitSuccess(e, form) {
   const { payload } = e;
   const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
   const thankYouMsg = form.dataset.thankYouMsg || payload?.body?.thankYouMessage;
-  // save the visitor, webhook, data sheet (scripts/form-post-submit.js). When the AEM form has its own thank-you
-  // message and a redirect is set, the message is shown as a toast and the module opens the page after it.
-  // Otherwise the redirect and the thank-you message stay below, as AEM sets them.
+  // save the visitor, webhook, data sheet (scripts/form-post-submit.js). With a success-message row the message is
+  // shown as a toast and, when a redirect is set, the module opens the page after it. Without the row the redirect
+  // and the thank-you message stay below, as AEM sets them.
   const values = readSubmittedValues(form);
-  const message = redirectUrl ? authoredMessage(form.dataset.thankYouMsg, payload?.body?.thankYouMessage) : '';
+  let message = '';
   let redirectTo = '';
   try {
     const settings = JSON.parse(form.dataset.postSubmit || '{}');
+    message = settings['success-message'] || '';
     ({ redirectTo } = await runPostSubmit({
       config: message ? { ...settings, 'success-message': message, redirect: redirectUrl } : settings,
       values,
@@ -55,6 +40,8 @@ export async function submitSuccess(e, form) {
   if (message && redirectTo) return; // the page changes once the message has been read
   if (redirectUrl) {
     window.location.assign(encodeURI(redirectUrl));
+  } else if (message) {
+    form.reset();
   } else {
     let thankYouMessage = form.parentNode.querySelector('.form-message.success-message');
     if (!thankYouMessage) {
