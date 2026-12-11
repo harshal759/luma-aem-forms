@@ -22,7 +22,10 @@
       "video",
       "dynamicmedia-template",
       "teaser",
-      "promotion"
+      "promotion",
+      "embed",
+      "structured-teaser",
+      "table"
     ]
   },
   {
