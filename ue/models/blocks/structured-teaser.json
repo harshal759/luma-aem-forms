@@ -1,0 +1,36 @@
+{
+  "definitions": [
+    {
+      "title": "Structured Teaser",
+      "id": "structured-teaser",
+      "model": "structured-teaser",
+      "plugins": {
+        "da": {
+          "rows": 1,
+          "columns": 1,
+          "fields": [
+            {
+              "name": "teaserPath",
+              "selector": "div>div>p"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "structured-teaser",
+      "fields": [
+        {
+          "component": "text",
+          "name": "teaserPath",
+          "label": "Teaser content path",
+          "description": "The structured content to show, for example /fragments/teasers/spring-sale",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

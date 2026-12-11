@@ -496,12 +496,13 @@ function addRequestContextToForm(formDef) {
 }
 
 /**
- * Reads and removes the optional redirect row (redirect | /en/order-summary): the page to open
- * after a successful submit. It wins over the redirect URL set in AEM.
+ * Reads and removes an optional key | value row of the block, for example
+ * redirect | /en/order-summary (the page to open after a successful submit, it wins over the redirect
+ * URL set in AEM) or success-message | Sign-in successful! (shown as a toast after a submit).
  */
-function takeRedirectRow(block) {
+function takeRow(block, key) {
   const row = [...block.children].find((r) => r.children.length === 2
-    && r.children[0].textContent.trim().toLowerCase() === 'redirect');
+    && r.children[0].textContent.trim().toLowerCase() === key);
   if (!row) return '';
   row.remove();
   return row.children[1].textContent.trim();
@@ -509,11 +510,11 @@ function takeRedirectRow(block) {
 
 /**
  * Reads and removes the optional post-submit rows (form-type, webhook, webhook-form-id, button-data,
- * redirect-delay, success-message), see scripts/form-post-submit.js. The form type is worked out from the form title
+ * redirect-delay), see scripts/form-post-submit.js. The form type is worked out from the form title
  * when it is not authored.
  */
 function takePostSubmitRows(block) {
-  const keys = ['form-type', 'webhook', 'webhook-form-id', 'button-data', 'redirect-delay', 'success-message'];
+  const keys = ['form-type', 'webhook', 'webhook-form-id', 'button-data', 'redirect-delay'];
   const config = {};
   [...block.children].forEach((row) => {
     const key = row.children.length === 2 ? row.children[0].textContent.trim().toLowerCase() : '';
@@ -525,7 +526,8 @@ function takePostSubmitRows(block) {
 }
 
 export default async function decorate(block) {
-  const redirect = takeRedirectRow(block);
+  const redirect = takeRow(block, 'redirect');
+  const successMessage = takeRow(block, 'success-message');
   const postSubmit = takePostSubmitRows(block);
   let container = block.querySelector('a[href]');
   let formDef;
@@ -575,6 +577,7 @@ export default async function decorate(block) {
       }
     }
     form.dataset.redirectUrl = redirect || formDef.redirectUrl || '';
+    form.dataset.successMessage = successMessage;
     form.dataset.thankYouMsg = formDef.thankYouMsg || '';
     // the form title, or the last part of the form path, tells the type (luma-sign-in, luma-checkout, ...)
     // unless form-type is authored

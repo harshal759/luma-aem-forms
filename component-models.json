@@ -339,6 +339,24 @@
     ]
   },
   {
+    "id": "embed",
+    "fields": [
+      {
+        "component": "text",
+        "name": "embedUrl",
+        "label": "Embed URL",
+        "description": "The video or social post to show, for example a YouTube, Vimeo or X link.",
+        "required": true
+      },
+      {
+        "component": "text",
+        "name": "embedUrlText",
+        "label": "Embed URL Text",
+        "description": "Text of the link (hidden on the page). Keep it the same as the URL."
+      }
+    ]
+  },
+  {
     "id": "fragment",
     "fields": [
       {
@@ -587,6 +605,18 @@
         "name": "searchUrlText",
         "label": "Search URL Text",
         "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "structured-teaser",
+    "fields": [
+      {
+        "component": "text",
+        "name": "teaserPath",
+        "label": "Teaser content path",
+        "description": "The structured content to show, for example /fragments/teasers/spring-sale",
+        "required": true
       }
     ]
   },

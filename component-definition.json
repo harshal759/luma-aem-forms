@@ -231,6 +231,27 @@
           }
         },
         {
+          "title": "Embed",
+          "id": "embed",
+          "model": "embed",
+          "plugins": {
+            "da": {
+              "rows": 1,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "embedUrl",
+                  "selector": "div>div>p>a[href]"
+                },
+                {
+                  "name": "embedUrlText",
+                  "selector": "div>div>p>a"
+                }
+              ]
+            }
+          }
+        },
+        {
           "title": "Fragment",
           "id": "fragment",
           "model": "fragment",
@@ -364,6 +385,33 @@
                   "selector": "div:nth-child(1)>div>p>a"
                 }
               ]
+            }
+          }
+        },
+        {
+          "title": "Structured Teaser",
+          "id": "structured-teaser",
+          "model": "structured-teaser",
+          "plugins": {
+            "da": {
+              "rows": 1,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "teaserPath",
+                  "selector": "div>div>p"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Table",
+          "id": "table",
+          "plugins": {
+            "da": {
+              "rows": 2,
+              "columns": 2
             }
           }
         },

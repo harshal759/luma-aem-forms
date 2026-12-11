@@ -19,15 +19,14 @@ export async function submitSuccess(e, form) {
   const { payload } = e;
   const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
   const thankYouMsg = form.dataset.thankYouMsg || payload?.body?.thankYouMessage;
+  const message = form.dataset.successMessage || '';
   // save the visitor, webhook, data sheet (scripts/form-post-submit.js). With a success-message row the message is
   // shown as a toast and, when a redirect is set, the module opens the page after it. Without the row the redirect
   // and the thank-you message stay below, as AEM sets them.
   const values = readSubmittedValues(form);
-  let message = '';
   let redirectTo = '';
   try {
     const settings = JSON.parse(form.dataset.postSubmit || '{}');
-    message = settings['success-message'] || '';
     ({ redirectTo } = await runPostSubmit({
       config: message ? { ...settings, 'success-message': message, redirect: redirectUrl } : settings,
       values,
