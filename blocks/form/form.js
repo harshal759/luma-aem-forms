@@ -495,7 +495,22 @@ function addRequestContextToForm(formDef) {
   }
 }
 
+/**
+ * Reads and removes an optional key | value row of the block, for example
+ * redirect | /en/order-summary (the page to open after a successful submit, it wins over the redirect
+ * URL set in AEM) or success-message | Sign-in successful! (shown as a toast after a submit).
+ */
+function takeRow(block, key) {
+  const row = [...block.children].find((r) => r.children.length === 2
+    && r.children[0].textContent.trim().toLowerCase() === key);
+  if (!row) return '';
+  row.remove();
+  return row.children[1].textContent.trim();
+}
+
 export default async function decorate(block) {
+  const redirect = takeRow(block, 'redirect');
+  const successMessage = takeRow(block, 'success-message');
   let container = block.querySelector('a[href]');
   let formDef;
   let pathname;
@@ -543,7 +558,8 @@ export default async function decorate(block) {
         form = await createFormForAuthoring(formDef);
       }
     }
-    form.dataset.redirectUrl = formDef.redirectUrl || '';
+    form.dataset.redirectUrl = redirect || formDef.redirectUrl || '';
+    form.dataset.successMessage = successMessage;
     form.dataset.thankYouMsg = formDef.thankYouMsg || '';
     form.dataset.action = formDef.action || pathname?.split('.json')[0];
     form.dataset.source = source;
