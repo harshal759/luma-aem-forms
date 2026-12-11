@@ -10,7 +10,7 @@
 //   webhook          | https://... a JSON POST of the values, without passwords or card data
 //   webhook-form-id  | name sent with the webhook (default: form-id)
 //   button-data      | /forms/data.json  a sheet of data layer values merged on submit
-//   success-message  | shown as a popup (the form block shows it, this module reports it back)
+//   success-message  | shown as a popup (showSuccessToast below; the form block shows it, this module reports it back)
 //   redirect         | /en/order-summary  where to go after a submit
 //   redirect-delay   | 2000  milliseconds to wait before the redirect (default 0, or 2000 with a message)
 //
@@ -210,6 +210,34 @@ export function safeRedirect(target) {
   } catch (e) {
     return '';
   }
+}
+
+/**
+ * Shows a short green message over the page (the authored success-message row), which fades out by itself.
+ * The look is in the .form-success-* rules of the form styles.
+ * @param {string} message The text to show
+ */
+export function showSuccessToast(message) {
+  if (!message) return;
+  const overlay = document.createElement('div');
+  overlay.className = 'form-success-overlay';
+  overlay.setAttribute('aria-live', 'polite');
+  const popup = document.createElement('div');
+  popup.className = 'form-success-popup';
+  const icon = document.createElement('span');
+  icon.className = 'form-success-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  const text = document.createElement('p');
+  text.className = 'form-success-text';
+  text.textContent = message;
+  popup.append(icon, text);
+  overlay.append(popup);
+  document.body.append(overlay);
+  requestAnimationFrame(() => overlay.classList.add('visible'));
+  setTimeout(() => {
+    overlay.classList.remove('visible');
+    setTimeout(() => overlay.remove(), 300);
+  }, 3500);
 }
 
 const TYPES = { registration, 'sign-in': signIn, join: () => {}, checkout };

@@ -1,7 +1,23 @@
 import { DEFAULT_THANK_YOU_MESSAGE, getSubmitBaseUrl } from './constant.js';
-import { runPostSubmit } from '../../scripts/form-post-submit.js';
+import { runPostSubmit, showSuccessToast } from '../../scripts/form-post-submit.js';
 
 const ENABLE_SHEET_POST_SUBMIT = false;
+
+// What the AEM submit endpoint answers when no thank-you message is authored on the form
+const AEM_DEFAULT_THANK_YOU = /^thank you\.? you should receive an email confirmation from us soon\.?$/i;
+
+/**
+ * The thank-you message authored on the AEM form, as plain text for the toast. The message AEM gives
+ * back when none is authored is not a real message, so it is left out.
+ */
+function authoredMessage(...candidates) {
+  const holder = document.createElement('div');
+  const found = candidates.map((html) => {
+    holder.innerHTML = html || '';
+    return holder.textContent.trim();
+  }).find((text) => text && !AEM_DEFAULT_THANK_YOU.test(text));
+  return found || '';
+}
 
 /**
  * The submitted values by field name, read before the form is reset. The ids AEM puts in front of
@@ -17,18 +33,26 @@ function readSubmittedValues(form) {
 
 export async function submitSuccess(e, form) {
   const { payload } = e;
-  // save the visitor, webhook, data sheet (scripts/form-post-submit.js). The redirect and the thank-you
-  // message stay below: they come from the AEM form or the redirect row.
+  const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
+  const thankYouMsg = form.dataset.thankYouMsg || payload?.body?.thankYouMessage;
+  // save the visitor, webhook, data sheet (scripts/form-post-submit.js). When the AEM form has its own thank-you
+  // message and a redirect is set, the message is shown as a toast and the module opens the page after it.
+  // Otherwise the redirect and the thank-you message stay below, as AEM sets them.
   const values = readSubmittedValues(form);
+  const message = redirectUrl ? authoredMessage(form.dataset.thankYouMsg, payload?.body?.thankYouMessage) : '';
+  let redirectTo = '';
   try {
     const settings = JSON.parse(form.dataset.postSubmit || '{}');
-    await runPostSubmit({ config: settings, values });
+    ({ redirectTo } = await runPostSubmit({
+      config: message ? { ...settings, 'success-message': message, redirect: redirectUrl } : settings,
+      values,
+    }));
   } catch (err) {
     // eslint-disable-next-line no-console
     console.error('post submit failed', err);
   }
-  const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
-  const thankYouMsg = form.dataset.thankYouMsg || payload?.body?.thankYouMessage;
+  showSuccessToast(message);
+  if (message && redirectTo) return; // the page changes once the message has been read
   if (redirectUrl) {
     window.location.assign(encodeURI(redirectUrl));
   } else {
