@@ -4,11 +4,24 @@
  * It lives only here: the form block is not changed. scripts.js loads this file on a page that has
  * a form with the checkout class, and the form is found by watching the page, because the form is
  * built after the page loads.
- * The same file is used by the DA form and the AEM form: both name the Account group "account".
+ * The shipping amount comes from the chosen shipping method (SHIPPING_AMOUNTS below), is counted in the
+ * total, and is written to the data layer (commerce.shipping.shippingAmount) so the order summary page
+ * shows the same amount.
+ * The same file is used by the DA form and the AEM form: both name the Account group "account" and
+ * give the shipping options the values below.
  */
 const FORM = 'main .form.checkout';
 const ACCOUNT = 'fieldset[name="account"], fieldset.field-account';
 const BOX = 'checkout-summary';
+const SHIPPING_METHOD = 'input[type="radio"][name$="shippingMethod"]';
+// the shipping amount of each shipping option
+const SHIPPING_AMOUNTS = {
+  standardShipping: 0,
+  groundShipping: 10,
+  priorityShipping: 20,
+  expressShipping: 30,
+  pickupShipping: 0,
+};
 
 const STYLE = `
 .form.checkout .${BOX} {
@@ -56,6 +69,12 @@ function formatPrice(amount) {
   return `$${(Number(amount) || 0).toFixed(2)}`;
 }
 
+/** The amount of the chosen shipping option, or undefined while none is chosen. */
+function getShippingAmount() {
+  const chosen = document.querySelector(`${FORM} ${SHIPPING_METHOD}:checked`);
+  return chosen ? SHIPPING_AMOUNTS[chosen.value] : undefined;
+}
+
 function row(label, value, extraClass = '') {
   const div = document.createElement('div');
   div.className = `${BOX}-row ${extraClass}`.trim();
@@ -71,10 +90,9 @@ function render(box) {
   const cart = getDataLayerValue('cart') || {};
   const items = Number(cart.productCount) || Object.keys(cart.products || {}).length;
   const subtotal = Number(cart.subTotal) || 0;
-  // shown only once something has put an amount in the data layer; until then it is not counted
-  const shippingAmount = getDataLayerValue('commerce.shipping.shippingAmount');
-  const hasShipping = shippingAmount !== undefined && shippingAmount !== null
-    && shippingAmount !== '' && !Number.isNaN(Number(shippingAmount));
+  // shown, and counted in the total, once a shipping option is chosen
+  const shippingAmount = getShippingAmount();
+  const hasShipping = shippingAmount !== undefined;
 
   const title = document.createElement('h2');
   title.textContent = `Summary (${items} ${items === 1 ? 'item' : 'items'})`;
@@ -83,7 +101,7 @@ function render(box) {
     row('Subtotal', formatPrice(subtotal)),
     row('Shipping', hasShipping ? formatPrice(shippingAmount) : '---'),
     row('Discount', '----'),
-    row('Total', formatPrice(subtotal + (hasShipping ? Number(shippingAmount) : 0)), `${BOX}-total`),
+    row('Total', formatPrice(subtotal + (hasShipping ? shippingAmount : 0)), `${BOX}-total`),
   );
 }
 
@@ -95,6 +113,11 @@ function addStyle() {
   document.head.append(style);
 }
 
+/** Writes the chosen amount to the data layer, which the order summary page reads. */
+function saveShippingAmount() {
+  window.updateDataLayer?.({ commerce: { shipping: { shippingAmount: getShippingAmount() } } });
+}
+
 /** Puts the box in the Account column, once, when the form has been built. */
 function mount() {
   const account = document.querySelector(FORM)?.querySelector(ACCOUNT);
@@ -104,6 +127,8 @@ function mount() {
   box.className = BOX;
   render(box);
   account.append(box);
+  // a shipping option already chosen (the page was reopened) goes to the data layer too
+  if (getShippingAmount() !== undefined) saveShippingAmount();
 }
 
 mount();
@@ -112,8 +137,17 @@ new MutationObserver(mount).observe(document.querySelector('main') || document.b
   subtree: true,
 });
 
-// the cart, or an amount, changed
-document.addEventListener('dataLayerUpdated', () => {
+function refresh() {
   const box = document.querySelector(`${FORM} .${BOX}`);
   if (box) render(box);
+}
+
+// the cart changed
+document.addEventListener('dataLayerUpdated', refresh);
+
+// another shipping option was chosen
+document.addEventListener('change', (event) => {
+  if (!event.target.matches?.(SHIPPING_METHOD) || !event.target.closest(FORM)) return;
+  saveShippingAmount();
+  refresh();
 });
