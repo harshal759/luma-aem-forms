@@ -319,6 +319,22 @@ function mapValue(value, pairs) {
 }
 
 /**
+ * Shows the message under each invalid field and moves the focus to the first one. The click rule that
+ * runs trackSubmit replaces the default submit, which is what asks the browser to check the fields
+ * (and so draws each message), so it is asked here.
+ * @private
+ * @param {scope} globals
+ */
+function showInvalidFields(globals) {
+  const form = typeof document !== 'undefined'
+    && document.getElementById(globals.field?.$id)?.form;
+  if (!form) return;
+  // fires the invalid event of every invalid field, which draws its message
+  form.checkValidity();
+  form.querySelector('.field-invalid :is(input, select, textarea)')?.focus();
+}
+
+/**
  * Pushes the data layer, sets the identity, fires the Launch event and submits the form
  * (only posts to AEM Publish when SUBMIT_TO_AEM is true in constant.js).
  * @name trackSubmit Track and submit
@@ -331,7 +347,10 @@ function trackSubmit(eventName, email, globals) {
   // The same steps as pushFormToDataLayer, setLaunchIdentity and fireLaunchEvent, run in this order
   // only for a valid form, then the default submit that a click rule would otherwise replace.
   const errors = globals.functions.validate();
-  if (Array.isArray(errors) && errors.length) return false;
+  if (Array.isArray(errors) && errors.length) {
+    showInvalidFields(globals);
+    return false;
+  }
   pushFormToDataLayer(globals);
   setCreateAccountConsent(eventName, globals);
   setLaunchIdentity(email);
