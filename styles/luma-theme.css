@@ -452,7 +452,7 @@ body.luma-theme main .form.sign-in .field-alt-link a:hover {
 
 /* checkout: three columns */
 
-body.luma-theme main .section:has(.form:is(.checkout, .checkout-v2)) > .form-wrapper {
+body.luma-theme main .section:has(.form.checkout) > .form-wrapper {
   box-sizing: border-box;
   width: 100%;
   max-width: 1200px;
@@ -463,7 +463,7 @@ body.luma-theme main .section:has(.form:is(.checkout, .checkout-v2)) > .form-wra
   box-shadow: none;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) {
+body.luma-theme main .form.checkout {
   --form-field-vert-gap: 0;
   --form-label-color: #333;
   --form-label-font-size: 14px;
@@ -482,22 +482,22 @@ body.luma-theme main .form:is(.checkout, .checkout-v2) {
   color: #333;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) form {
+body.luma-theme main .form.checkout form {
   align-items: start;
   padding: 0;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .field-wrapper:not(.checkbox-wrapper) > label {
+body.luma-theme main .form.checkout .field-wrapper:not(.checkbox-wrapper) > label {
   margin: 0 0 5px;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) fieldset {
+body.luma-theme main .form.checkout fieldset {
   min-width: 0;
   padding: 0;
   border: 0;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) fieldset > legend {
+body.luma-theme main .form.checkout fieldset > legend {
   margin: 0 0 16px;
   padding: 0;
   font-size: 16px;
@@ -505,32 +505,32 @@ body.luma-theme main .form:is(.checkout, .checkout-v2) fieldset > legend {
   line-height: 1.3;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) input[type='text'],
-body.luma-theme main .form:is(.checkout, .checkout-v2) input[type='email'],
-body.luma-theme main .form:is(.checkout, .checkout-v2) input[type='tel'],
-body.luma-theme main .form:is(.checkout, .checkout-v2) select {
+body.luma-theme main .form.checkout input[type='text'],
+body.luma-theme main .form.checkout input[type='email'],
+body.luma-theme main .form.checkout input[type='tel'],
+body.luma-theme main .form.checkout select {
   height: 42px;
   margin: 4px 0 0;
   color: #333;
   line-height: 1.3;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) input[type='text']:focus,
-body.luma-theme main .form:is(.checkout, .checkout-v2) input[type='email']:focus,
-body.luma-theme main .form:is(.checkout, .checkout-v2) input[type='tel']:focus,
-body.luma-theme main .form:is(.checkout, .checkout-v2) select:focus {
+body.luma-theme main .form.checkout input[type='text']:focus,
+body.luma-theme main .form.checkout input[type='email']:focus,
+body.luma-theme main .form.checkout input[type='tel']:focus,
+body.luma-theme main .form.checkout select:focus {
   border-color: #999;
 }
 
 /* radios: the dot first, then the label */
-body.luma-theme main .form:is(.checkout, .checkout-v2) .radio-wrapper {
+body.luma-theme main .form.checkout .radio-wrapper {
   display: flex;
   align-items: center;
   gap: 12px;
   margin: 0 0 16px;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .radio-wrapper input[type='radio'] {
+body.luma-theme main .form.checkout .radio-wrapper input[type='radio'] {
   width: 15px;
   height: 15px;
   max-width: none;
@@ -538,7 +538,7 @@ body.luma-theme main .form:is(.checkout, .checkout-v2) .radio-wrapper input[type
   accent-color: #444;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .radio-wrapper label {
+body.luma-theme main .form.checkout .radio-wrapper label {
   flex: 1;
   margin: 0;
   font-size: 16px;
@@ -546,23 +546,23 @@ body.luma-theme main .form:is(.checkout, .checkout-v2) .radio-wrapper label {
 }
 
 /* switches in the checkout are smaller than elsewhere */
-body.luma-theme main .form:is(.checkout, .checkout-v2) .checkbox-wrapper.switch input {
+body.luma-theme main .form.checkout .checkbox-wrapper.switch input {
   width: 34px;
   height: 20px;
   background: #c7c7c7;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .checkbox-wrapper.switch input:checked {
+body.luma-theme main .form.checkout .checkbox-wrapper.switch input:checked {
   background: #3273de;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .checkbox-wrapper.switch label {
+body.luma-theme main .form.checkout .checkbox-wrapper.switch label {
   flex: 1;
   font-size: 16px;
   line-height: 1.35;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .submit-wrapper button {
+body.luma-theme main .form.checkout .submit-wrapper button {
   box-sizing: border-box;
   display: inline-block;
   border: 1px solid #3273de;
@@ -578,16 +578,16 @@ body.luma-theme main .form:is(.checkout, .checkout-v2) .submit-wrapper button {
    name here. Only the title and the two group headings are styled by name, until a CSS class is set on
    them in the AEM form. */
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) form {
+body.luma-theme main .form.checkout form {
   column-gap: 40px;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .field-heading-checkout {
+body.luma-theme main .form.checkout .field-heading-checkout {
   margin-bottom: 44px;
   text-align: center;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .field-heading-checkout h2 {
+body.luma-theme main .form.checkout .field-heading-checkout h2 {
   margin: 0;
   font-size: 29.6px;
   font-weight: 700;
@@ -595,7 +595,7 @@ body.luma-theme main .form:is(.checkout, .checkout-v2) .field-heading-checkout h
   line-height: 1.1;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) :is(.field-heading-personal, .field-heading-account) h3 {
+body.luma-theme main .form.checkout :is(.field-heading-personal, .field-heading-account) h3 {
   margin: 0 0 16px;
   font-size: 16px;
   font-weight: 700;
@@ -604,7 +604,7 @@ body.luma-theme main .form:is(.checkout, .checkout-v2) :is(.field-heading-person
 }
 
 /* the button panel: Back and Continue side by side, centered */
-body.luma-theme main .form:is(.checkout, .checkout-v2) fieldset.field-actions {
+body.luma-theme main .form.checkout fieldset.field-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -614,17 +614,17 @@ body.luma-theme main .form:is(.checkout, .checkout-v2) fieldset.field-actions {
 }
 
 /* each item in the panel is col-12 on its own; here they size to their content so the two sit side by side */
-body.luma-theme main .form:is(.checkout, .checkout-v2) .field-actions > .field-wrapper {
+body.luma-theme main .form.checkout .field-actions > .field-wrapper {
   flex: 0 0 auto;
   width: auto;
   margin: 0;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .field-actions .plain-text-wrapper p {
+body.luma-theme main .form.checkout .field-actions .plain-text-wrapper p {
   margin: 0;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .field-actions .plain-text-wrapper a {
+body.luma-theme main .form.checkout .field-actions .plain-text-wrapper a {
   display: inline-block;
   box-sizing: border-box;
   padding: 12px 22px;
@@ -639,31 +639,31 @@ body.luma-theme main .form:is(.checkout, .checkout-v2) .field-actions .plain-tex
 }
 
 /* the site wide arrow that follows links would widen Back and push it out of line with Continue */
-body.luma-theme main .form:is(.checkout, .checkout-v2) .field-actions .plain-text-wrapper a::after {
+body.luma-theme main .form.checkout .field-actions .plain-text-wrapper a::after {
   content: none;
 }
 
-body.luma-theme main .form:is(.checkout, .checkout-v2) .field-actions .plain-text-wrapper a:hover {
+body.luma-theme main .form.checkout .field-actions .plain-text-wrapper a:hover {
   background: #f7f7f7;
 }
 
 /* on a tablet the groups sit two per row; on a phone they stack */
 @media (601px <= width <= 1100px) {
-  body.luma-theme main .form:is(.checkout, .checkout-v2) form > fieldset.panel-wrapper:not(.field-actions) {
+  body.luma-theme main .form.checkout form > fieldset.panel-wrapper:not(.field-actions) {
     grid-column: span 6;
   }
 }
 
 @media (width <= 767px) {
-  body.luma-theme main .section:has(.form:is(.checkout, .checkout-v2)) > .form-wrapper {
+  body.luma-theme main .section:has(.form.checkout) > .form-wrapper {
     padding: 0 16px 32px;
   }
 
-  body.luma-theme main .form:is(.checkout, .checkout-v2) form {
+  body.luma-theme main .form.checkout form {
     display: block;
   }
 
-  body.luma-theme main .form:is(.checkout, .checkout-v2) form > * {
+  body.luma-theme main .form.checkout form > * {
     margin-bottom: 32px;
   }
 }
