@@ -1351,3 +1351,147 @@ body.luma-theme .section.new-arrival-container a {
     align-items: start;
   }
 }
+
+/* Cookie consent modal (injected by Launch): card just above the bottom, centred.
+   Hidden until scripts.js adds .consent-visible */
+#consentModal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: rgb(0 0 0 / 50%);
+  padding: 1.5rem 1.5rem 30px;
+  box-sizing: border-box;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#consentModal.consent-visible {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* keep the card centred when Launch adds wrapper divs */
+#consentModal > * {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* !important: some Launch properties set these inline */
+#consentModal .consentmodal-content {
+  position: fixed;
+  bottom: 50px !important;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 560px;
+  width: calc(100% - 2rem) !important;
+  height: auto !important;
+  padding: 1.5rem 1.75rem !important;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 15%);
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+#consentModal .close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 4px;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #555;
+  background-color: #e9ecef;
+  border: 1px solid #dee2e6;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  transform: translateY(-1px);
+}
+
+#consentModal .close:hover {
+  background-color: #dee2e6;
+  color: #333;
+}
+
+#consentModal .consentmodal-content p {
+  font-weight: normal;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333;
+  margin: 0;
+  padding-right: 4rem;
+}
+
+#consentModal .consentmodal-content p a[href="#"] {
+  display: inline-flex;
+  align-items: baseline;
+  color: #0563c1;
+  text-decoration: underline;
+  vertical-align: baseline;
+}
+
+#consentModal .consentmodal-content p a[href="#"]:hover {
+  color: #034a94;
+}
+
+#consentModal .consentmodal-content p a[href="#"]::after {
+  content: none;
+}
+
+#consentModal .consentmodal-content > div {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#consentModal .action_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none !important;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: filter 0.2s, background-color 0.2s;
+}
+
+#consentModal .action_btn::after,
+#consentModal .action_btn:hover::after,
+#consentModal .action_btn:focus::after {
+  content: none;
+}
+
+#consentModal #allow.btn_1.action_btn {
+  background-color: var(--main-accent-color);
+  border: 1px solid var(--main-accent-color);
+  color: #fff;
+}
+
+#consentModal #allow.btn_1.action_btn:hover {
+  filter: brightness(1.08);
+}
+
+#consentModal #disable.btn_3.action_btn {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+#consentModal #disable.btn_3.action_btn:hover {
+  filter: brightness(1.1);
+}
