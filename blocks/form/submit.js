@@ -1,5 +1,6 @@
 import { DEFAULT_THANK_YOU_MESSAGE, getSubmitBaseUrl } from './constant.js';
 import { runPostSubmit, showSuccessToast } from '../../scripts/form-post-submit.js';
+import { dispatchCustomEvent } from '../../scripts/custom-events.js';
 
 const ENABLE_SHEET_POST_SUBMIT = false;
 
@@ -27,10 +28,18 @@ export async function submitSuccess(e, form) {
   let redirectTo = '';
   try {
     const settings = JSON.parse(form.dataset.postSubmit || '{}');
-    ({ redirectTo } = await runPostSubmit({
+    const outcome = await runPostSubmit({
       config: message ? { ...settings, 'success-message': message, redirect: redirectUrl } : settings,
       values,
-    }));
+    });
+    if (outcome.error) {
+      // the sign-in could not load the profile: show why and stay on the page
+      submitFailure(e, form, outcome.error);
+      return;
+    }
+    ({ redirectTo } = outcome);
+    // an event held back until the sign-in was accepted (trackSubmit in functions.js)
+    if (form.dataset.launchEvent) dispatchCustomEvent(form.dataset.launchEvent);
   } catch (err) {
     // eslint-disable-next-line no-console
     console.error('post submit failed', err);
@@ -58,13 +67,14 @@ export async function submitSuccess(e, form) {
   form.querySelector('button[type="submit"]').disabled = false;
 }
 
-export function submitFailure(e, form) {
+export function submitFailure(e, form, message) {
   let errorMessage = form.querySelector('.form-message.error-message');
   if (!errorMessage) {
     errorMessage = document.createElement('div');
     errorMessage.className = 'form-message error-message';
   }
-  errorMessage.innerHTML = 'Some error occured while submitting the form'; // TODO: translation
+  if (message) errorMessage.textContent = message;
+  else errorMessage.innerHTML = 'Some error occured while submitting the form'; // TODO: translation
   form.prepend(errorMessage);
   errorMessage.scrollIntoView({ behavior: 'smooth' });
   form.setAttribute('data-submitting', 'false');

@@ -23,12 +23,31 @@ globalThis.location = {
 };
 globalThis.fetch = async (url, options) => {
   fetchCalls.push({ url: String(url), options });
-  return { ok: true, json: async () => sheet };
+  // the placeholders and the Experience Platform profile lookup the sign-in uses
+  let body = sheet;
+  if (String(url).includes('/placeholders.json')) {
+    body = { data: [{ Key: 'orgId', Text: 'org' }, { Key: 'sandboxName', Text: 'box' }] };
+  } else if (String(url).includes('/profile/email/')) {
+    const email = decodeURIComponent(String(url).split('/profile/email/')[1].split('?')[0]).toLowerCase();
+    const entity = profiles[email];
+    body = { status: 'success', result: entity ? { id: { entity } } : {} };
+  }
+  const response = { ok: true, json: async () => body };
+  return { ...response, clone: () => response };
+};
+
+const profile = (email, firstName) => ({
+  identityMap: { email: [{ id: email }] },
+  person: { name: { firstName } },
+});
+const profiles = {
+  'jo@example.com': profile('jo@example.com', 'Jo'),
+  'a@b.co': profile('a@b.co', 'Al'),
 };
 
 const {
   runPostSubmit, inferFormType, signOut, safeRedirect, withoutSensitive, toDataLayerShape, findEmail, isLoggedIn, getRegisteredUser,
-  REGISTERED_USER_KEY, CHECKOUT_STEP_KEY,
+  REGISTERED_USER_KEY, CHECKOUT_STEP_KEY, prefillValues,
 } = await import('../../scripts/form-post-submit.js');
 
 let dataLayerUpdates;
@@ -73,22 +92,37 @@ test('registration saves the profile without the password', async () => {
   assert.ok(localStorage.getItem('com.adobe.reactor.dataElements.Profile - Email'));
 });
 
-test('sign-in logs in and loads the saved profile into the data layer', async () => {
-  await runPostSubmit({ config: { 'form-type': 'registration' }, values: registerValues });
-  assert.equal(isLoggedIn(), false);
-  await runPostSubmit({
+test('sign-in logs in and loads the looked-up profile into the data layer', async () => {
+  const outcome = await runPostSubmit({
     config: { 'form-type': 'sign-in' },
     values: { 'personalEmail.address': 'JO@example.com', password: 'anything' },
   });
+  assert.equal(outcome.error, undefined);
   assert.equal(isLoggedIn(), true);
   assert.equal(dataLayerUpdates.at(-1).person.name.firstName, 'Jo');
+  assert.equal(getRegisteredUser().email, 'jo@example.com');
+  assert.ok(!JSON.stringify(fetchCalls).includes('anything'));
 });
 
-test('sign-in does not load a profile saved for another email', async () => {
-  await runPostSubmit({ config: { 'form-type': 'registration' }, values: registerValues });
-  await runPostSubmit({ config: { 'form-type': 'sign-in' }, values: { 'personalEmail.address': 'other@example.com' } });
-  assert.equal(isLoggedIn(), true);
+test('sign-in with an email that has no profile is refused and saves nothing', async () => {
+  const outcome = await runPostSubmit({
+    config: { 'form-type': 'sign-in', redirect: '/' },
+    values: { 'personalEmail.address': 'other@example.com' },
+  });
+  assert.match(outcome.error, /^Profile not found/);
+  assert.equal(outcome.redirectTo, '');
+  assert.equal(isLoggedIn(), false);
+  assert.equal(getRegisteredUser(), null);
   assert.equal(dataLayerUpdates.length, 0);
+});
+
+test('the saved account pre-fills sign-in and checkout', async () => {
+  await runPostSubmit({ config: { 'form-type': 'registration' }, values: registerValues });
+  assert.deepEqual(prefillValues('sign-in', ['personalEmail.address', 'password']), { 'personalEmail.address': 'jo@example.com' });
+  assert.deepEqual(prefillValues('checkout', ['person.name.firstName', 'personalEmail.address', 'homeAddress.city']), {
+    'person.name.firstName': 'Jo',
+    'personalEmail.address': 'jo@example.com',
+  });
 });
 
 test('checkout keeps the delivery step but never the card', async () => {

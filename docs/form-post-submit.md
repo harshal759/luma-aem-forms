@@ -28,9 +28,14 @@ This is demo behaviour: there is no server, and **a password or card number is n
 | `form-type` | After submit |
 |---|---|
 | `registration` | saves the profile (data layer shaped) to `localStorage.project_registered_user`, sets the Launch identity |
-| `sign-in` | sets `localStorage.project_user_logged_in`, the Launch identity, and loads the saved profile into the data layer when the email matches. There is no password check |
+| `sign-in` | looks the email up in Experience Platform (`orgId` and `sandboxName` from `/placeholders`). Unknown email: "Profile not found" message, nothing saved. Found: `localStorage.project_user_logged_in`, the Launch identity and the profile in the data layer, and only then the `signIn` event. There is no password check |
 | `join` | nothing extra (the Launch email is set by `trackForm`) |
 | `checkout` | saves the delivery step (no card) to `sessionStorage.checkout_shipping_step` |
+
+## Before the submit
+
+- `prefillValues` fills the email on sign-in, name, email and phone on checkout, and the known details on registration.
+- `trackSubmit` (`blocks/form/functions.js`) refuses a registration date of birth that is not `YYYY-MM-DD`, and on checkout records the two consent switches as true or false and standard shipping when none is picked.
 
 Field names that count as data layer paths: a name with a dot (`person.name.firstName`) or a name that
 starts with `@` (`@paymentType`). Other names stay form-only.

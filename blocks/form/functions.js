@@ -266,19 +266,27 @@ function trackWizard(startEvent, stepEvent, abandonedEvent, wizardName, wizardTi
 /**
  * The Launch "Create Account" rule only runs when the data element "Consent - Create Account" is
  * boolean true, which the custom create-account block sets on submit. Do the same here: always for
- * the registration event, and from the "createAccount" switch on the checkout form.
+ * the registration event, and from the create account switch on the checkout form.
  * @private
  */
 function setCreateAccountConsent(eventName, globals) {
   if (typeof window === 'undefined' || typeof window.updateDataLayer !== 'function') return;
   const data = globals.functions.exportData() || {};
-  let consent;
+  const yes = (value) => [true, 'true', 'on', '1'].includes(value);
+  const updates = {};
   if (eventName === 'registration') {
-    consent = true;
+    updates.createAccountConsent = true;
+  } else if (eventName === 'checkout') {
+    // both as booleans, and false when off so an earlier registration does not carry over
+    updates.createAccountConsent = yes(data.createAccountConsent ?? data.createAccount);
+    updates.joinLumaLoyaltyConsent = yes(data.joinLumaLoyaltyConsent);
+    // no shipping option picked means standard shipping
+    const picked = data['commerce.shipping.shippingMethod'] || data.commerce?.shipping?.shippingMethod;
+    if (!picked) updates.commerce = { shipping: { shippingMethod: 'standardShipping', shippingAmount: 0 } };
   } else if (Object.prototype.hasOwnProperty.call(data, 'createAccount')) {
-    consent = [true, 'true', 'on', '1'].includes(data.createAccount);
+    updates.createAccountConsent = yes(data.createAccount);
   }
-  if (consent !== undefined) window.updateDataLayer({ createAccountConsent: consent });
+  if (Object.keys(updates).length) window.updateDataLayer(updates);
 }
 
 /**
@@ -335,6 +343,23 @@ function showInvalidFields(globals) {
 }
 
 /**
+ * The registration date of birth is optional, but when typed it must be YYYY-MM-DD.
+ * @private
+ * @param {HTMLFormElement} form
+ * @returns {boolean} false when the value has another shape; the field is marked and focused
+ */
+function checkBirthDate(form) {
+  const field = form?.querySelector('input[name="person.birthDate"]');
+  if (!field) return true;
+  const value = field.value.trim();
+  const valid = !value || /^\d{4}-\d{2}-\d{2}$/.test(value);
+  field.closest('.field-wrapper')?.classList.toggle('field-invalid', !valid);
+  field.setAttribute('aria-invalid', String(!valid));
+  if (!valid) field.focus();
+  return valid;
+}
+
+/**
  * Pushes the data layer, sets the identity, fires the Launch event and submits the form
  * (only posts to AEM Publish when SUBMIT_TO_AEM is true in constant.js).
  * @name trackSubmit Track and submit
@@ -351,17 +376,27 @@ function trackSubmit(eventName, email, globals) {
     showInvalidFields(globals);
     return false;
   }
+  const form = typeof document !== 'undefined'
+    && document.getElementById(globals.field?.$id)?.form;
+  if (eventName === 'registration' && !checkBirthDate(form)) return false;
+  // Sign-in: nothing is recorded until the profile lookup has accepted the email
+  // (scripts/form-post-submit.js sets the identity and data layer, submit.js fires the event)
+  if (eventName === 'signIn' && !SUBMIT_TO_AEM) {
+    if (form) {
+      form.dataset.launchEvent = eventName;
+      submitSuccess({ payload: {} }, form);
+    }
+    return true;
+  }
   pushFormToDataLayer(globals);
   setCreateAccountConsent(eventName, globals);
   setLaunchIdentity(email);
   fireLaunchEvent(eventName);
   if (SUBMIT_TO_AEM) {
     globals.functions.submitForm(globals.functions.exportData(), true, 'multipart/form-data');
-  } else {
+  } else if (form) {
     // no POST: finish as a successful submit would (redirect or thank-you message)
-    const form = typeof document !== 'undefined'
-      && document.getElementById(globals.field?.$id)?.form;
-    if (form) submitSuccess({ payload: {} }, form);
+    submitSuccess({ payload: {} }, form);
   }
   return true;
 }

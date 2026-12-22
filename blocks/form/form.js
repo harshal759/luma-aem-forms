@@ -22,6 +22,7 @@ import {
   createRadioOrCheckbox,
   createInput,
 } from './util.js';
+import { inferFormType, prefillValues } from '../../scripts/form-post-submit.js';
 
 export const DELAY_MS = 0;
 let captchaField;
@@ -525,6 +526,29 @@ function takePostSubmitRows(block) {
   return config;
 }
 
+/**
+ * Fills the fields a visitor's saved details are known for (prefillValues). It waits for the rule
+ * engine, which only picks up a value from the change event once it has loaded.
+ */
+function prefillForm(form, formName) {
+  const type = inferFormType(formName);
+  const names = () => [...form.elements].map((field) => field.name).filter(Boolean);
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries += 1;
+    const ready = window.myForm && form.isConnected && !form.classList.contains('loading');
+    if (!ready && tries < 100) return;
+    clearInterval(timer);
+    if (!ready) return;
+    Object.entries(prefillValues(type, names())).forEach(([name, value]) => {
+      const field = form.elements[name];
+      if (!field || field.value || field.type === 'checkbox') return;
+      field.value = value;
+      field.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }, 100);
+}
+
 export default async function decorate(block) {
   const redirect = takeRow(block, 'redirect');
   const successMessage = takeRow(block, 'success-message');
@@ -591,5 +615,6 @@ export default async function decorate(block) {
       form.dataset.formpath = formDef.properties['fd:path'];
     }
     container.replaceWith(form);
+    if (rules) prefillForm(form, formName);
   }
 }

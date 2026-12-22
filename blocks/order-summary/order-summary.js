@@ -133,7 +133,8 @@ function buildOrderSummary(cartData) {
     priceRow('Subtotal', formatPrice(cartData.subTotal)),
     priceRow('Shipping', formatPrice(getDataLayerValue('commerce.shipping.shippingAmount'))),
     priceRow('Discount', '----'),
-    priceRow('Total', formatPrice(Number(cartData.total || 0) + (Number(getDataLayerValue('commerce.shipping.shippingAmount')) || 0)), 'order-summary-price-total'),
+    // as on the reference, the total is the cart total: the shipping row is not added to it
+    priceRow('Total', formatPrice(cartData.total), 'order-summary-price-total'),
   );
 
   const sidebar = el('div', 'order-summary-sidebar');

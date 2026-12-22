@@ -16,11 +16,14 @@
 //
 // What each form type saves (this is demo data: there is no server, and a password is never kept):
 //   registration  the profile, so the sign-in can load it: localStorage project_registered_user
-//   sign-in       project_user_logged_in, the Launch identity, and the saved profile into the data layer
+//   sign-in       looks the profile up in Experience Platform (orgId and sandboxName from /placeholders), then
+//                 project_user_logged_in, the Launch identity and the profile into the data layer;
+//                 an unknown email or a failed lookup shows an error and nothing is saved
 //   join          nothing extra (the Launch email is set by trackForm)
 //   checkout      the delivery step, without card data: sessionStorage checkout_shipping_step
 
 import { setLaunchIdentity } from './aep-form.js';
+import { fetchPlaceholders } from './aem.js';
 
 export const REGISTERED_USER_KEY = 'project_registered_user';
 export const LOGGED_IN_KEY = 'project_user_logged_in';
@@ -135,16 +138,77 @@ function notifyAuthChanged() {
   }
 }
 
-function signIn(values, email) {
-  const local = storage('localStorage');
-  local?.setItem(LOGGED_IN_KEY, 'true');
-  if (email) setLaunchIdentity(email);
-  // the demo has no server: the saved registration is used when it is the same email
-  const user = getRegisteredUser();
-  if (user?.profile && (!email || !user.email || user.email.toLowerCase() === email.toLowerCase())) {
-    updateDataLayer(user.profile);
+const PROFILE_API_BASE_URL = 'https://dsn.adobe.com/api/v2/profile/email';
+
+// Experience Platform profile (XDM) path of each saved field, the same ones the create account form sets.
+const PROFILE_FIELD_PATHS = {
+  firstName: 'person.name.firstName',
+  lastName: 'person.name.lastName',
+  email: 'personalEmail.address',
+  phone: 'mobilePhone.number',
+  streetAddress: 'homeAddress.street1',
+  city: 'homeAddress.city',
+  state: 'homeAddress.state',
+  zipCode: 'homeAddress.postalCode',
+  country: 'homeAddress.country',
+};
+
+const PROFILE_NOT_FOUND = 'Profile not found. Check if the profile identified by provided email exists in Platform.';
+const SIGN_IN_FAILED = 'Sign-in failed. Please try again.';
+
+/** The profile entity for an email from the Experience Platform Profile API, or null when there is none. */
+async function fetchProfile(email) {
+  // fetchPlaceholders lowercases keys: orgId -> orgid, sandboxName -> sandboxname
+  const { orgid, sandboxname } = await fetchPlaceholders();
+  if (!orgid || !sandboxname) throw new Error('orgId or sandboxName is missing in /placeholders');
+  const url = `${PROFILE_API_BASE_URL}/${encodeURIComponent(email)}`
+    + `?orgId=${encodeURIComponent(orgid)}&sandboxName=${encodeURIComponent(sandboxname)}`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Profile API request failed: ${response.status}`);
+  const data = await response.json();
+  if (data?.status !== 'success') throw new Error('Profile API returned an unsuccessful response');
+  // an unknown email still answers "success" with an empty result
+  const [profile] = Object.values(data?.result || {});
+  return profile?.entity || null;
+}
+
+async function signIn(values, email) {
+  let entity;
+  try {
+    entity = email ? await fetchProfile(email) : null;
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.error('Error checking profile via API:', e);
+    return { error: SIGN_IN_FAILED };
   }
+  if (!entity) return { error: PROFILE_NOT_FOUND };
+
+  // the email comes from the identity map, the rest from the profile
+  const profile = {};
+  Object.entries(PROFILE_FIELD_PATHS).forEach(([, path]) => {
+    const value = path.split('.').reduce((node, key) => node?.[key], entity);
+    if (value) setNested(profile, path, value);
+  });
+  const profileEmail = entity.identityMap?.email?.[0]?.id || email;
+  setNested(profile, 'personalEmail.address', profileEmail);
+
+  const local = storage('localStorage');
+  const known = getRegisteredUser();
+  const sameUser = known?.email?.toLowerCase() === profileEmail.toLowerCase();
+  writeJson(local, REGISTERED_USER_KEY, {
+    ...(sameUser ? known : {}),
+    email: profileEmail,
+    profile,
+    registeredAt: (sameUser && known.registeredAt) || new Date().toISOString(),
+    userId: (sameUser && known.userId) || generateUserId(),
+  });
+  local?.setItem(LOGGED_IN_KEY, 'true');
+  local?.setItem('com.adobe.reactor.dataElements.Profile - Email', profileEmail);
+  window._satellite?.setVar?.('Profile - Email', profileEmail);
+  setLaunchIdentity(profileEmail);
+  updateDataLayer(profile);
   notifyAuthChanged();
+  return {};
 }
 
 /** Signs the visitor out: removes the signed-in flag (the saved registration stays) and tells the page. */
@@ -240,6 +304,36 @@ export function showSuccessToast(message) {
   }, 3500);
 }
 
+/**
+ * The values a form starts with, by field name: the email on sign-in, the saved account on checkout,
+ * and what the data layer already knows on registration.
+ * @param {string} type registration, sign-in or checkout
+ * @param {string[]} names The names of the form's fields
+ * @returns {object} { name: value }, only for the fields that have a value
+ */
+export function prefillValues(type, names = []) {
+  const user = getRegisteredUser();
+  const read = (source, path) => path.split('.').reduce((node, key) => node?.[key], source);
+  const known = { ...(user?.profile || {}) };
+  if (user?.email) known.personalEmail = { address: user.email };
+  let source;
+  let wanted = names;
+  if (type === 'sign-in') {
+    const email = storage('localStorage')?.getItem('com.adobe.reactor.dataElements.Profile - Email') || user?.email;
+    source = { personalEmail: { address: String(email || '').replace(/[*"']/g, '').trim() } };
+  } else if (type === 'checkout') {
+    source = known;
+    wanted = names.filter((name) => ['person.name.firstName', 'person.name.lastName', 'personalEmail.address', 'mobilePhone.number'].includes(name));
+  } else if (type === 'registration') {
+    source = window.dataLayer;
+    wanted = names.filter((name) => name.includes('.') && !name.startsWith('consents.'));
+  }
+  if (!source) return {};
+  return Object.fromEntries(wanted
+    .map((name) => [name, read(source, name)])
+    .filter(([, value]) => typeof value === 'string' && value !== ''));
+}
+
 const TYPES = { registration, 'sign-in': signIn, join: () => {}, checkout };
 
 /**
@@ -263,13 +357,14 @@ export function inferFormType(...hints) {
  * @param {object} options.config The form's authored settings (see the top of this file)
  * @param {object} options.values The submitted values by field name, { name: value }
  * @param {Function} [options.navigate] Moves to a path, replaceable for tests (default: location.href)
- * @returns {Promise<{ redirectTo: string, message: string }>} what was decided, for the caller to show
+ * @returns {Promise<{ redirectTo: string, message: string, error?: string }>} what was decided, for the caller to show
  */
 export async function runPostSubmit({ config = {}, values = {}, navigate } = {}) {
   const type = String(config['form-type'] || inferFormType(config['submit-event'], config['form-id'])).trim().toLowerCase();
   const email = findEmail(values);
 
-  if (TYPES[type]) TYPES[type](values, email);
+  const outcome = TYPES[type] ? await TYPES[type](values, email) : undefined;
+  if (outcome?.error) return { redirectTo: '', message: '', error: outcome.error };
   if (config['button-data']) await applyButtonData(config['button-data']);
   const webhook = String(config.webhook || '').trim();
   if (webhook) await callWebhook(webhook, config['webhook-form-id'] || config['form-id'] || type, values);
