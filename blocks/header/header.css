@@ -534,3 +534,63 @@ header nav .nav-brand a {
 header nav .nav-brand a::after {
   content: none;
 }
+
+/* profile button shown instead of Sign In while signed in (same look as luma.adobedemosystem.com) */
+header nav .nav-tools .user-profile-host {
+  display: inline-flex;
+  align-items: center;
+}
+
+header nav .nav-tools .user-profile {
+  position: relative;
+}
+
+header nav .nav-tools .user-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+}
+
+header nav .nav-tools .user-profile-btn .user-icon {
+  width: 20px;
+  height: 20px;
+}
+
+header nav .nav-tools .user-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  min-width: 140px;
+  padding: 8px 0;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+header nav .nav-tools .user-profile.open .user-menu {
+  display: block;
+}
+
+header nav .nav-tools .sign-out-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: #000;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+header nav .nav-tools .sign-out-btn:hover {
+  background: rgb(0 0 0 / 4%);
+}

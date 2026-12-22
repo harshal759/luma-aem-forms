@@ -1,48 +1,43 @@
 import { DEFAULT_THANK_YOU_MESSAGE, getSubmitBaseUrl } from './constant.js';
+import { runPostSubmit, showSuccessToast } from '../../scripts/form-post-submit.js';
 
 const ENABLE_SHEET_POST_SUBMIT = false;
 
-// How long the toast is read before the redirect opens
-const REDIRECT_DELAY = 2000;
-
 /**
- * Shows the authored success-message row as a short green toast over the page, which fades out by itself.
- * The look is in the .form-success-* rules of styles/aem-form-overrides.css.
+ * The submitted values by field name, read before the form is reset. The ids AEM puts in front of
+ * a radio group name (radiobutton-1a2b3c_paymentType) are removed so the names match the data layer.
  */
-function showSuccessToast(message) {
-  const overlay = document.createElement('div');
-  overlay.className = 'form-success-overlay';
-  overlay.setAttribute('aria-live', 'polite');
-  const popup = document.createElement('div');
-  popup.className = 'form-success-popup';
-  const icon = document.createElement('span');
-  icon.className = 'form-success-icon';
-  icon.setAttribute('aria-hidden', 'true');
-  const text = document.createElement('p');
-  text.className = 'form-success-text';
-  text.textContent = message;
-  popup.append(icon, text);
-  overlay.append(popup);
-  document.body.append(overlay);
-  requestAnimationFrame(() => overlay.classList.add('visible'));
-  setTimeout(() => {
-    overlay.classList.remove('visible');
-    setTimeout(() => overlay.remove(), 300);
-  }, 3500);
+function readSubmittedValues(form) {
+  const values = {};
+  new FormData(form).forEach((value, name) => {
+    if (typeof value === 'string') values[name.replace(/^[a-z]+-[0-9a-f]+_/, '')] = value;
+  });
+  return values;
 }
 
-export function submitSuccess(e, form) {
+export async function submitSuccess(e, form) {
   const { payload } = e;
   const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
   const thankYouMsg = form.dataset.thankYouMsg || payload?.body?.thankYouMessage;
-  const message = form.dataset.successMessage;
-  if (message) showSuccessToast(message);
+  const message = form.dataset.successMessage || '';
+  // save the visitor, webhook, data sheet (scripts/form-post-submit.js). With a success-message row the message is
+  // shown as a toast and, when a redirect is set, the module opens the page after it. Without the row the redirect
+  // and the thank-you message stay below, as AEM sets them.
+  const values = readSubmittedValues(form);
+  let redirectTo = '';
+  try {
+    const settings = JSON.parse(form.dataset.postSubmit || '{}');
+    ({ redirectTo } = await runPostSubmit({
+      config: message ? { ...settings, 'success-message': message, redirect: redirectUrl } : settings,
+      values,
+    }));
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.error('post submit failed', err);
+  }
+  showSuccessToast(message);
+  if (message && redirectTo) return; // the page changes once the message has been read
   if (redirectUrl) {
-    // with a toast the page changes once it has been read, and the button stays off meanwhile
-    if (message) {
-      setTimeout(() => window.location.assign(encodeURI(redirectUrl)), REDIRECT_DELAY);
-      return;
-    }
     window.location.assign(encodeURI(redirectUrl));
   } else if (message) {
     form.reset();
