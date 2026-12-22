@@ -792,6 +792,20 @@ main .form .form-message.error-message {
     padding: 10px;
 }
 
+/* the sign-in error, as the reference shows it above the button */
+main .form .form-message.error-message.above-button {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 20px 0;
+    padding: 15px;
+    color: #fff;
+    background-color: #f44336;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+}
+
 main .form .file-wrapper .file-drag-area {
   border: 1px dashed var(--border-color);
   border-radius: 5px;

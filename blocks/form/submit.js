@@ -73,10 +73,20 @@ export function submitFailure(e, form, message) {
     errorMessage = document.createElement('div');
     errorMessage.className = 'form-message error-message';
   }
-  if (message) errorMessage.textContent = message;
-  else errorMessage.innerHTML = 'Some error occured while submitting the form'; // TODO: translation
-  form.prepend(errorMessage);
-  errorMessage.scrollIntoView({ behavior: 'smooth' });
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (message && submitButton) {
+    // as on the reference: a banner just above the button that goes after five seconds
+    errorMessage.remove();
+    const banner = document.createElement('div');
+    banner.className = 'form-message error-message above-button';
+    banner.textContent = message;
+    submitButton.before(banner);
+    setTimeout(() => banner.remove(), 5000);
+  } else {
+    errorMessage.innerHTML = 'Some error occured while submitting the form'; // TODO: translation
+    form.prepend(errorMessage);
+    errorMessage.scrollIntoView({ behavior: 'smooth' });
+  }
   form.setAttribute('data-submitting', 'false');
   form.querySelector('button[type="submit"]').disabled = false;
 }
