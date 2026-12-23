@@ -278,7 +278,7 @@
           "model": "hero",
           "plugins": {
             "da": {
-              "rows": 6,
+              "rows": 9,
               "columns": 1,
               "fields": [
                 {
@@ -308,6 +308,18 @@
                 {
                   "name": "backgroundStyle",
                   "selector": "div:nth-child(6)>div>p"
+                },
+                {
+                  "name": "textAlignment",
+                  "selector": "div:nth-child(7)>div>p"
+                },
+                {
+                  "name": "horizontalAlignment",
+                  "selector": "div:nth-child(8)>div>p"
+                },
+                {
+                  "name": "verticalAlignment",
+                  "selector": "div:nth-child(9)>div>p"
                 }
               ]
             }

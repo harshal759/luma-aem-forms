@@ -1,4 +1,21 @@
+// Alignment rows come after the others: text, horizontal, vertical. An empty cell or "default"
+// keeps what the layout does on its own.
+function applyAlignment(block) {
+  [
+    ['text', ['left', 'center', 'right']],
+    ['horizontal', ['left', 'center', 'right']],
+    ['vertical', ['top', 'middle', 'bottom']],
+  ].forEach(([axis, allowed], i) => {
+    const row = block.querySelector(`:scope > div:nth-child(${7 + i})`);
+    if (!row) return;
+    const value = row.textContent.trim().toLowerCase();
+    if (allowed.includes(value)) block.classList.add(`hero--${axis}-${value}`);
+    row.style.display = 'none';
+  });
+}
+
 export default function decorate(block) {
+  applyAlignment(block);
   // Get the enable underline setting from the block content (3rd div)
   const enableUnderline = block.querySelector(':scope div:nth-child(3) > div')?.textContent?.trim() || 'true';
 

@@ -6,7 +6,7 @@
       "model": "hero",
       "plugins": {
         "da": {
-          "rows": 6,
+          "rows": 9,
           "columns": 1,
           "fields": [
             { "name": "image", "selector": "div:nth-child(1)>div>picture>img[src]" },
@@ -15,7 +15,10 @@
             { "name": "underline", "selector": "div:nth-child(3)>div>p" },
             { "name": "layoutStyle", "selector": "div:nth-child(4)>div>p" },
             { "name": "ctaStyle", "selector": "div:nth-child(5)>div>p" },
-            { "name": "backgroundStyle", "selector": "div:nth-child(6)>div>p" }
+            { "name": "backgroundStyle", "selector": "div:nth-child(6)>div>p" },
+            { "name": "textAlignment", "selector": "div:nth-child(7)>div>p" },
+            { "name": "horizontalAlignment", "selector": "div:nth-child(8)>div>p" },
+            { "name": "verticalAlignment", "selector": "div:nth-child(9)>div>p" }
           ]
         }
       }
@@ -92,6 +95,45 @@
             { "name": "Default", "value": "default" },
             { "name": "Theme Dark", "value": "theme-dark" },
             { "name": "Theme Light", "value": "theme-light" }
+          ],
+          "value": "default"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "textAlignment",
+          "label": "Text Alignment",
+          "options": [
+            { "name": "Layout default", "value": "default" },
+            { "name": "Left", "value": "left" },
+            { "name": "Center", "value": "center" },
+            { "name": "Right", "value": "right" }
+          ],
+          "value": "default"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "horizontalAlignment",
+          "label": "Horizontal Alignment",
+          "options": [
+            { "name": "Layout default", "value": "default" },
+            { "name": "Left", "value": "left" },
+            { "name": "Center", "value": "center" },
+            { "name": "Right", "value": "right" }
+          ],
+          "value": "default"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "verticalAlignment",
+          "label": "Vertical Alignment",
+          "options": [
+            { "name": "Layout default", "value": "default" },
+            { "name": "Top", "value": "top" },
+            { "name": "Middle", "value": "middle" },
+            { "name": "Bottom", "value": "bottom" }
           ],
           "value": "default"
         }

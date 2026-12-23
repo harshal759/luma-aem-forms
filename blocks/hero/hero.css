@@ -518,3 +518,116 @@ picture {
 .hero.block.overlay .button-container.cta-link a.button::after  ,.hero.image-background-text-left .button-container.cta-link a.button::after,.hero.image-background-text-right .button-container.cta-link a.button::after  {
   color: var(--text-light);
 }
+
+/* Alignment options, desktop only. Text Alignment: the text inside its box. Horizontal and Vertical
+   Alignment: where the box sits. Above an image-top or below an image-bottom, only horizontal applies.
+   The long selector prefix outranks the theme files' own hero rules. */
+@media (width >= 900px) {
+  body main .hero-container .hero.block[class*="hero--"].hero--text-left > div:nth-child(2),
+  body main .hero-container .hero.block[class*="hero--"].hero--text-left > div:nth-child(2) :is(h1, h2, h3, h4, h5, h6, p, .button-container) {
+    text-align: left;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"].hero--text-left > div:nth-child(2) :is(h1, h2)::after,
+  body main .hero-container .hero.block[class*="hero--"].hero--text-left > div:nth-child(2) a {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"].hero--text-center > div:nth-child(2),
+  body main .hero-container .hero.block[class*="hero--"].hero--text-center > div:nth-child(2) :is(h1, h2, h3, h4, h5, h6, p, .button-container) {
+    text-align: center;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"].hero--text-center > div:nth-child(2) :is(h1, h2)::after,
+  body main .hero-container .hero.block[class*="hero--"].hero--text-center > div:nth-child(2) a {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"].hero--text-right > div:nth-child(2),
+  body main .hero-container .hero.block[class*="hero--"].hero--text-right > div:nth-child(2) :is(h1, h2, h3, h4, h5, h6, p, .button-container) {
+    text-align: right;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"].hero--text-right > div:nth-child(2) :is(h1, h2)::after,
+  body main .hero-container .hero.block[class*="hero--"].hero--text-right > div:nth-child(2) a {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.overlay, .image-background-text-left, .image-background-text-right).hero--horizontal-left {
+    justify-content: flex-start;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.overlay, .image-background-text-left, .image-background-text-right).hero--horizontal-left > div:nth-child(2) {
+    margin: 0;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.image-left, .image-right).hero--horizontal-left > div:nth-child(2) {
+    align-items: flex-start;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.image-top, .image-bottom).hero--horizontal-left > div:nth-child(2) {
+    align-self: flex-start;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.overlay, .image-background-text-left, .image-background-text-right).hero--horizontal-center {
+    justify-content: center;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.overlay, .image-background-text-left, .image-background-text-right).hero--horizontal-center > div:nth-child(2) {
+    margin: 0;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.image-left, .image-right).hero--horizontal-center > div:nth-child(2) {
+    align-items: center;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.image-top, .image-bottom).hero--horizontal-center > div:nth-child(2) {
+    align-self: center;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.overlay, .image-background-text-left, .image-background-text-right).hero--horizontal-right {
+    justify-content: flex-end;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.overlay, .image-background-text-left, .image-background-text-right).hero--horizontal-right > div:nth-child(2) {
+    margin: 0;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.image-left, .image-right).hero--horizontal-right > div:nth-child(2) {
+    align-items: flex-end;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.image-top, .image-bottom).hero--horizontal-right > div:nth-child(2) {
+    align-self: flex-end;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.overlay, .image-background-text-left, .image-background-text-right).hero--vertical-top {
+    align-items: flex-start;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.image-left, .image-right).hero--vertical-top > div:nth-child(2) {
+    align-self: stretch;
+    justify-content: flex-start;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.overlay, .image-background-text-left, .image-background-text-right).hero--vertical-middle {
+    align-items: center;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.image-left, .image-right).hero--vertical-middle > div:nth-child(2) {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.overlay, .image-background-text-left, .image-background-text-right).hero--vertical-bottom {
+    align-items: flex-end;
+  }
+
+  body main .hero-container .hero.block[class*="hero--"]:is(.image-left, .image-right).hero--vertical-bottom > div:nth-child(2) {
+    align-self: stretch;
+    justify-content: flex-end;
+  }
+}

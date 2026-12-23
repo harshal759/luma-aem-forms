@@ -489,6 +489,81 @@
           }
         ],
         "value": "default"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "textAlignment",
+        "label": "Text Alignment",
+        "options": [
+          {
+            "name": "Layout default",
+            "value": "default"
+          },
+          {
+            "name": "Left",
+            "value": "left"
+          },
+          {
+            "name": "Center",
+            "value": "center"
+          },
+          {
+            "name": "Right",
+            "value": "right"
+          }
+        ],
+        "value": "default"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "horizontalAlignment",
+        "label": "Horizontal Alignment",
+        "options": [
+          {
+            "name": "Layout default",
+            "value": "default"
+          },
+          {
+            "name": "Left",
+            "value": "left"
+          },
+          {
+            "name": "Center",
+            "value": "center"
+          },
+          {
+            "name": "Right",
+            "value": "right"
+          }
+        ],
+        "value": "default"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "verticalAlignment",
+        "label": "Vertical Alignment",
+        "options": [
+          {
+            "name": "Layout default",
+            "value": "default"
+          },
+          {
+            "name": "Top",
+            "value": "top"
+          },
+          {
+            "name": "Middle",
+            "value": "middle"
+          },
+          {
+            "name": "Bottom",
+            "value": "bottom"
+          }
+        ],
+        "value": "default"
       }
     ]
   },
