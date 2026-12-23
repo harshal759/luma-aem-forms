@@ -428,14 +428,6 @@
           {
             "name": "Image Bottom",
             "value": "image-bottom"
-          },
-          {
-            "name": "Image Background Text Left",
-            "value": "image-background-text-left"
-          },
-          {
-            "name": "Image Background Text Right",
-            "value": "image-background-text-right"
           }
         ],
         "value": "overlay"
@@ -489,6 +481,20 @@
           }
         ],
         "value": "default"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "height",
+        "label": "Height (e.g. 350px)",
+        "value": ""
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "textOverlay",
+        "label": "Text Overlay",
+        "value": true
       },
       {
         "component": "select",
