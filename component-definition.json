@@ -295,39 +295,39 @@
                 },
                 {
                   "name": "underline",
-                  "selector": "div:nth-child(3)>div:not(:has(p)), div:nth-child(3)>div>p"
+                  "selector": "div:nth-child(3)>div"
                 },
                 {
                   "name": "layoutStyle",
-                  "selector": "div:nth-child(4)>div:not(:has(p)), div:nth-child(4)>div>p"
+                  "selector": "div:nth-child(4)>div"
                 },
                 {
                   "name": "ctaStyle",
-                  "selector": "div:nth-child(5)>div:not(:has(p)), div:nth-child(5)>div>p"
+                  "selector": "div:nth-child(5)>div"
                 },
                 {
                   "name": "backgroundStyle",
-                  "selector": "div:nth-child(6)>div:not(:has(p)), div:nth-child(6)>div>p"
+                  "selector": "div:nth-child(6)>div"
                 },
                 {
                   "name": "height",
-                  "selector": "div:nth-child(7)>div:not(:has(p)), div:nth-child(7)>div>p"
+                  "selector": "div:nth-child(7)>div"
                 },
                 {
                   "name": "textOverlay",
-                  "selector": "div:nth-child(8)>div:not(:has(p)), div:nth-child(8)>div>p"
+                  "selector": "div:nth-child(8)>div"
                 },
                 {
                   "name": "textAlignment",
-                  "selector": "div:nth-child(9)>div:not(:has(p)), div:nth-child(9)>div>p"
+                  "selector": "div:nth-child(9)>div"
                 },
                 {
                   "name": "horizontalAlignment",
-                  "selector": "div:nth-child(10)>div:not(:has(p)), div:nth-child(10)>div>p"
+                  "selector": "div:nth-child(10)>div"
                 },
                 {
                   "name": "verticalAlignment",
-                  "selector": "div:nth-child(11)>div:not(:has(p)), div:nth-child(11)>div>p"
+                  "selector": "div:nth-child(11)>div"
                 }
               ]
             }
