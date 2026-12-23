@@ -6,19 +6,57 @@
       "model": "hero",
       "plugins": {
         "da": {
-          "rows": 9,
+          "rows": 11,
           "columns": 1,
           "fields": [
-            { "name": "image", "selector": "div:nth-child(1)>div>picture>img[src]" },
-            { "name": "alt", "selector": "div:nth-child(1)>div>picture>img[alt]" },
-            { "name": "text", "selector": "div:nth-child(2)>div" },
-            { "name": "underline", "selector": "div:nth-child(3)>div>p" },
-            { "name": "layoutStyle", "selector": "div:nth-child(4)>div>p" },
-            { "name": "ctaStyle", "selector": "div:nth-child(5)>div>p" },
-            { "name": "backgroundStyle", "selector": "div:nth-child(6)>div>p" },
-            { "name": "textAlignment", "selector": "div:nth-child(7)>div>p" },
-            { "name": "horizontalAlignment", "selector": "div:nth-child(8)>div>p" },
-            { "name": "verticalAlignment", "selector": "div:nth-child(9)>div>p" }
+            {
+              "name": "image",
+              "selector": "div:nth-child(1)>div>picture>img[src]"
+            },
+            {
+              "name": "alt",
+              "selector": "div:nth-child(1)>div>picture>img[alt]"
+            },
+            {
+              "name": "text",
+              "selector": "div:nth-child(2)>div"
+            },
+            {
+              "name": "underline",
+              "selector": "div:nth-child(3)>div>p"
+            },
+            {
+              "name": "layoutStyle",
+              "selector": "div:nth-child(4)>div>p"
+            },
+            {
+              "name": "ctaStyle",
+              "selector": "div:nth-child(5)>div>p"
+            },
+            {
+              "name": "backgroundStyle",
+              "selector": "div:nth-child(6)>div>p"
+            },
+            {
+              "name": "height",
+              "selector": "div:nth-child(7)>div>p"
+            },
+            {
+              "name": "textOverlay",
+              "selector": "div:nth-child(8)>div>p"
+            },
+            {
+              "name": "textAlignment",
+              "selector": "div:nth-child(9)>div>p"
+            },
+            {
+              "name": "horizontalAlignment",
+              "selector": "div:nth-child(10)>div>p"
+            },
+            {
+              "name": "verticalAlignment",
+              "selector": "div:nth-child(11)>div>p"
+            }
           ]
         }
       }
@@ -62,13 +100,26 @@
           "name": "layoutStyle",
           "label": "Layout Style",
           "options": [
-            { "name": "Overlay", "value": "overlay" },
-            { "name": "Image Left", "value": "image-left" },
-            { "name": "Image Right", "value": "image-right" },
-            { "name": "Image Top", "value": "image-top" },
-            { "name": "Image Bottom", "value": "image-bottom" },
-            { "name": "Image Background Text Left", "value": "image-background-text-left" },
-            { "name": "Image Background Text Right", "value": "image-background-text-right" }
+            {
+              "name": "Overlay",
+              "value": "overlay"
+            },
+            {
+              "name": "Image Left",
+              "value": "image-left"
+            },
+            {
+              "name": "Image Right",
+              "value": "image-right"
+            },
+            {
+              "name": "Image Top",
+              "value": "image-top"
+            },
+            {
+              "name": "Image Bottom",
+              "value": "image-bottom"
+            }
           ],
           "value": "overlay"
         },
@@ -78,11 +129,26 @@
           "name": "ctaStyle",
           "label": "CTA Style",
           "options": [
-            { "name": "Default", "value": "default" },
-            { "name": "Button", "value": "button" },
-            { "name": "Button Secondary", "value": "button-secondary" },
-            { "name": "Minimal", "value": "minimal" },
-            { "name": "Link", "value": "link" }
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "Button",
+              "value": "button"
+            },
+            {
+              "name": "Button Secondary",
+              "value": "button-secondary"
+            },
+            {
+              "name": "Minimal",
+              "value": "minimal"
+            },
+            {
+              "name": "Link",
+              "value": "link"
+            }
           ],
           "value": "default"
         },
@@ -92,11 +158,34 @@
           "name": "backgroundStyle",
           "label": "Background Style",
           "options": [
-            { "name": "Default", "value": "default" },
-            { "name": "Theme Dark", "value": "theme-dark" },
-            { "name": "Theme Light", "value": "theme-light" }
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "Theme Dark",
+              "value": "theme-dark"
+            },
+            {
+              "name": "Theme Light",
+              "value": "theme-light"
+            }
           ],
           "value": "default"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "height",
+          "label": "Height (e.g. 350px)",
+          "value": ""
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "textOverlay",
+          "label": "Text Overlay",
+          "value": true
         },
         {
           "component": "select",

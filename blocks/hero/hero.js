@@ -1,3 +1,5 @@
+import { toClassName } from '../../scripts/aem.js';
+
 // Alignment rows come after the others: text, horizontal, vertical. An empty cell or "default"
 // keeps what the layout does on its own.
 function applyAlignment(block) {
@@ -6,7 +8,7 @@ function applyAlignment(block) {
     ['horizontal', ['left', 'center', 'right']],
     ['vertical', ['top', 'middle', 'bottom']],
   ].forEach(([axis, allowed], i) => {
-    const row = block.querySelector(`:scope > div:nth-child(${7 + i})`);
+    const row = block.querySelector(`:scope > div:nth-child(${9 + i})`);
     if (!row) return;
     const value = row.textContent.trim().toLowerCase();
     if (allowed.includes(value)) block.classList.add(`hero--${axis}-${value}`);
@@ -14,64 +16,42 @@ function applyAlignment(block) {
   });
 }
 
+/**
+ * Hero. One row per property, in this order. Rows at the end can be left out.
+ *  1 image
+ *  2 text
+ *  3 enable underline   true (default) | false
+ *  4 layout             overlay (default) | image-left | image-right | image-top | image-bottom
+ *  5 CTA style          default | button | button-secondary | minimal | link
+ *  6 background style   default | theme-dark | theme-light
+ *  7 height             e.g. 350px (a bare number is read as pixels)
+ *  8 text overlay       true (default) | false
+ *  9 text alignment     default | left | center | right
+ * 10 horizontal alignment  default | left | center | right
+ * 11 vertical alignment    default | top | middle | bottom
+ *
+ * The same order in the Luma and SecurFinancial repositories, so a hero table works in both.
+ * image-background-text-left and -right are no longer offered in the editor (use overlay with
+ * the alignment rows). Older pages still carry them and keep their own styles.
+ *
+ * @param {Element} block
+ */
 export default function decorate(block) {
   applyAlignment(block);
-  // Get the enable underline setting from the block content (3rd div)
-  const enableUnderline = block.querySelector(':scope div:nth-child(3) > div')?.textContent?.trim() || 'true';
+  const rows = [...block.children];
+  const value = (n) => rows[n - 1]?.textContent.trim() || '';
 
-  // Get the layout Style from the block content (4th div)
-  const layoutStyle = block.querySelector(':scope div:nth-child(4) > div')?.textContent?.trim() || 'overlay';
+  if (value(3).toLowerCase() === 'false') block.classList.add('removeunderline');
+  block.classList.add(toClassName(value(4)) || 'overlay');
+  if (value(6)) block.classList.add(toClassName(value(6)));
+  if (value(8).toLowerCase() === 'false') block.classList.add('hero--text-overlay-off');
 
-  // Get the CTA style from the block content (5th div)
-  const ctaStyle = block.querySelector(':scope div:nth-child(5) > div')?.textContent?.trim() || 'default';
+  const height = value(7);
+  if (height) block.style.minHeight = /^\d+$/.test(height) ? `${height}px` : height;
+  // only set when the browser accepted the value; lets the styles drop a theme's fixed height
+  if (block.style.minHeight) block.classList.add('hero--has-height');
 
-  const backgroundStyle = block.querySelector(':scope div:nth-child(6) > div')?.textContent?.trim() || 'default';
+  block.querySelector('p.button-container')?.classList.add(`cta-${toClassName(value(5)) || 'default'}`);
 
-  if (layoutStyle) {
-    block.classList.add(`${layoutStyle}`);
-  }
-
-  if (backgroundStyle) {
-    block.classList.add(`${backgroundStyle}`);
-  }
-
-  // Add removeunderline class if underline is disabled
-  if (enableUnderline.toLowerCase() === 'false') {
-    block.classList.add('removeunderline');
-  }
-
-  // Find the button container within the hero block
-  const buttonContainer = block.querySelector('p.button-container');
-
-  if (buttonContainer) {
-    // Add the CTA style class to the button container
-    buttonContainer.classList.add(`cta-${ctaStyle}`);
-  }
-
-  // Hide the CTA style configuration paragraph
-  const ctaStyleParagraph = block.querySelector('p[data-aue-prop="ctaStyle"]');
-  if (ctaStyleParagraph) {
-    ctaStyleParagraph.style.display = 'none';
-  }
-
-  // Optional: Remove the configuration divs after reading them to keep the DOM clean
-  const underlineDiv = block.querySelector(':scope div:nth-child(3)');
-  if (underlineDiv) {
-    underlineDiv.style.display = 'none';
-  }
-
-  const layoutStyleDiv = block.querySelector(':scope div:nth-child(4)');
-  if (layoutStyleDiv) {
-    layoutStyleDiv.style.display = 'none';
-  }
-
-  const ctaStyleDiv = block.querySelector(':scope div:nth-child(5)');
-  if (ctaStyleDiv) {
-    ctaStyleDiv.style.display = 'none';
-  }
-
-  const backgroundStyleDiv = block.querySelector(':scope div:nth-child(6)');
-  if (backgroundStyleDiv) {
-    backgroundStyleDiv.style.display = 'none';
-  }
+  rows.slice(2).forEach((row) => { row.style.display = 'none'; });
 }

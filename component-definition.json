@@ -278,7 +278,7 @@
           "model": "hero",
           "plugins": {
             "da": {
-              "rows": 9,
+              "rows": 11,
               "columns": 1,
               "fields": [
                 {
@@ -310,16 +310,24 @@
                   "selector": "div:nth-child(6)>div>p"
                 },
                 {
-                  "name": "textAlignment",
+                  "name": "height",
                   "selector": "div:nth-child(7)>div>p"
                 },
                 {
-                  "name": "horizontalAlignment",
+                  "name": "textOverlay",
                   "selector": "div:nth-child(8)>div>p"
                 },
                 {
-                  "name": "verticalAlignment",
+                  "name": "textAlignment",
                   "selector": "div:nth-child(9)>div>p"
+                },
+                {
+                  "name": "horizontalAlignment",
+                  "selector": "div:nth-child(10)>div>p"
+                },
+                {
+                  "name": "verticalAlignment",
+                  "selector": "div:nth-child(11)>div>p"
                 }
               ]
             }
