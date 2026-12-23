@@ -23,39 +23,39 @@
             },
             {
               "name": "underline",
-              "selector": "div:nth-child(3)>div"
+              "selector": "div:nth-child(3)>div>p"
             },
             {
               "name": "layoutStyle",
-              "selector": "div:nth-child(4)>div"
+              "selector": "div:nth-child(4)>div>p"
             },
             {
               "name": "ctaStyle",
-              "selector": "div:nth-child(5)>div"
+              "selector": "div:nth-child(5)>div>p"
             },
             {
               "name": "backgroundStyle",
-              "selector": "div:nth-child(6)>div"
+              "selector": "div:nth-child(6)>div>p"
             },
             {
               "name": "height",
-              "selector": "div:nth-child(7)>div"
+              "selector": "div:nth-child(7)>div>p"
             },
             {
               "name": "textOverlay",
-              "selector": "div:nth-child(8)>div"
+              "selector": "div:nth-child(8)>div>p"
             },
             {
               "name": "textAlignment",
-              "selector": "div:nth-child(9)>div"
+              "selector": "div:nth-child(9)>div>p"
             },
             {
               "name": "horizontalAlignment",
-              "selector": "div:nth-child(10)>div"
+              "selector": "div:nth-child(10)>div>p"
             },
             {
               "name": "verticalAlignment",
-              "selector": "div:nth-child(11)>div"
+              "selector": "div:nth-child(11)>div>p"
             }
           ]
         }
