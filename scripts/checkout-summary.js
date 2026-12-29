@@ -1,11 +1,14 @@
 /*
- * Checkout summary: a Summary box (items, subtotal, shipping, discount, total) in the Account column
+ * Checkout summary: a Summary box (items, subtotal, shipping, discount, total) in the Account
+ * column
  * of a checkout form, read from the cart in the data layer.
  * It lives only here: the form block is not changed. scripts.js loads this file on a page that has
  * a form with the checkout class, and the form is found by watching the page, because the form is
  * built after the page loads.
- * The shipping amount comes from the chosen shipping method (SHIPPING_AMOUNTS below), is shown but not
- * added to the total (as on the reference), and is written to the data layer (commerce.shipping.shippingAmount) so the order summary page
+ * The shipping amount comes from the chosen shipping method (SHIPPING_AMOUNTS below), is shown but
+ * not
+ * added to the total (as on the reference), and is written to the data layer
+ * (commerce.shipping.shippingAmount) so the order summary page
  * shows the same amount.
  * The same file is used by the DA form and the AEM form: both name the Account group "account" and
  * give the shipping options the values below.

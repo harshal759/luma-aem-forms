@@ -6,17 +6,21 @@
 // into and when it is submitted. This module runs once the submit has succeeded.
 //
 // Authored settings (rows of the Form block, or form properties in AEM). All of them are optional:
-//   form-type        | registration | sign-in | join | checkout | (empty = worked out from submit-event or form-id)
+//   form-type        | registration | sign-in | join | checkout | (empty = worked out from
+//     submit-event or form-id)
 //   webhook          | https://... a JSON POST of the values, without passwords or card data
 //   webhook-form-id  | name sent with the webhook (default: form-id)
 //   button-data      | /forms/data.json  a sheet of data layer values merged on submit
-//   success-message  | shown as a popup (showSuccessToast below; the form block shows it, this module reports it back)
+//   success-message  | shown as a popup (showSuccessToast below; the form block shows it, this
+//     module reports it back)
 //   redirect         | /en/order-summary  where to go after a submit
-//   redirect-delay   | 2000  milliseconds to wait before the redirect (default 0, or 2000 with a message)
+//   redirect-delay   | 2000  milliseconds to wait before the redirect (default 0, or 2000 with a
+//     message)
 //
 // What each form type saves (this is demo data: there is no server, and a password is never kept):
 //   registration  the profile, so the sign-in can load it: localStorage project_registered_user
-//   sign-in       looks the profile up in Experience Platform (orgId and sandboxName from /placeholders), then
+//   sign-in       looks the profile up in Experience Platform (orgId and sandboxName from
+//     /placeholders), then
 //                 project_user_logged_in, the Launch identity and the profile into the data layer;
 //                 an unknown email or a failed lookup shows an error and nothing is saved
 //   join          nothing extra (the Launch email is set by trackForm)
@@ -79,7 +83,8 @@ function setNested(target, path, value) {
 }
 
 /**
- * Turns { 'person.name.firstName': 'Jo', '@paymentType': 'cards' } into the nested data layer shape.
+ * Turns { 'person.name.firstName': 'Jo', '@paymentType': 'cards' } into the nested data layer
+ * shape.
  * Only names that are data layer paths are used: a name with a dot, or one that starts with @.
  */
 export function toDataLayerShape(values = {}) {
@@ -140,7 +145,8 @@ function notifyAuthChanged() {
 
 const PROFILE_API_BASE_URL = 'https://dsn.adobe.com/api/v2/profile/email';
 
-// Experience Platform profile (XDM) path of each saved field, the same ones the create account form sets.
+// Experience Platform profile (XDM) path of each saved field, the same ones the create account
+//   form sets.
 const PROFILE_FIELD_PATHS = {
   firstName: 'person.name.firstName',
   lastName: 'person.name.lastName',
@@ -156,7 +162,10 @@ const PROFILE_FIELD_PATHS = {
 const PROFILE_NOT_FOUND = 'Profile not found. Check if the profile identified by provided email exists in Platform.';
 const SIGN_IN_FAILED = 'Sign-in failed. Please try again.';
 
-/** The profile entity for an email from the Experience Platform Profile API, or null when there is none. */
+/**
+ * The profile entity for an email from the Experience Platform Profile API, or null when there is
+ * none.
+ */
 async function fetchProfile(email) {
   // fetchPlaceholders lowercases keys: orgId -> orgid, sandboxName -> sandboxname
   const { orgid, sandboxname } = await fetchPlaceholders();
@@ -211,7 +220,10 @@ async function signIn(values, email) {
   return {};
 }
 
-/** Signs the visitor out: removes the signed-in flag (the saved registration stays) and tells the page. */
+/**
+ * Signs the visitor out: removes the signed-in flag (the saved registration stays) and tells the
+ * page.
+ */
 export function signOut() {
   storage('localStorage')?.removeItem(LOGGED_IN_KEY);
   notifyAuthChanged();
@@ -277,7 +289,8 @@ export function safeRedirect(target) {
 }
 
 /**
- * Shows a short green message over the page (the authored success-message row), which fades out by itself.
+ * Shows a short green message over the page (the authored success-message row), which fades out by
+ * itself.
  * The look is in the .form-success-* rules of the form styles.
  * @param {string} message The text to show
  */
@@ -305,7 +318,8 @@ export function showSuccessToast(message) {
 }
 
 /**
- * The values a form starts with, by field name: the email on sign-in, the saved account on checkout,
+ * The values a form starts with, by field name: the email on sign-in, the saved account on
+ * checkout,
  * and what the data layer already knows on registration.
  * @param {string} type registration, sign-in or checkout
  * @param {string[]} names The names of the form's fields
@@ -334,11 +348,14 @@ export function prefillValues(type, names = []) {
     .filter(([, value]) => typeof value === 'string' && value !== ''));
 }
 
-const TYPES = { registration, 'sign-in': signIn, join: () => {}, checkout };
+const TYPES = {
+  registration, 'sign-in': signIn, join: () => {}, checkout,
+};
 
 /**
  * Works out the form type when no form-type is authored, from a hint such as the submit event name
- * (signIn, registration, formSubmit, checkout) or the form title (luma-sign-in, luma-create-account).
+ * (signIn, registration, formSubmit, checkout) or the form title
+ * (luma-sign-in, luma-create-account).
  * @param {...string} hints Names that tell what the form is
  * @returns {string} registration, sign-in, join, checkout, or an empty string
  */
@@ -356,8 +373,10 @@ export function inferFormType(...hints) {
  * @param {object} options
  * @param {object} options.config The form's authored settings (see the top of this file)
  * @param {object} options.values The submitted values by field name, { name: value }
- * @param {Function} [options.navigate] Moves to a path, replaceable for tests (default: location.href)
- * @returns {Promise<{ redirectTo: string, message: string, error?: string }>} what was decided, for the caller to show
+ * @param {Function} [options.navigate] Moves to a path, replaceable for tests
+ *   (default: location.href)
+ * @returns {Promise<{ redirectTo: string, message: string, error?: string }>} what was decided,
+ *   for the caller to show
  */
 export async function runPostSubmit({ config = {}, values = {}, navigate } = {}) {
   const type = String(config['form-type'] || inferFormType(config['submit-event'], config['form-id'])).trim().toLowerCase();
@@ -372,9 +391,8 @@ export async function runPostSubmit({ config = {}, values = {}, navigate } = {})
   const message = config['success-message'] || '';
   const redirectTo = safeRedirect(config.redirect);
   if (redirectTo) {
-    const delay = config['redirect-delay'] !== undefined
-      ? Number(config['redirect-delay']) || 0
-      : (message ? DEFAULT_MESSAGE_DELAY : 0);
+    let delay = message ? DEFAULT_MESSAGE_DELAY : 0;
+    if (config['redirect-delay'] !== undefined) delay = Number(config['redirect-delay']) || 0;
     const go = navigate || ((path) => { window.location.href = path; });
     if (delay > 0) setTimeout(() => go(redirectTo), delay);
     else go(redirectTo);

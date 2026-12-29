@@ -106,7 +106,6 @@ main .loan-application-form-block .loan-application-form-wizard .wizard-button-n
 main .loan-application-form-block .loan-application-form-wizard .submit-wrapper button,
 main .loan-calculator button[type='submit'] {
     background: var(--main-accent-color) !important;
-    background-color: var(--main-accent-color) !important;
     border-color: var(--main-accent-color) !important;
     color: var(--text-light, #fff) !important;
 }
@@ -131,7 +130,6 @@ main .loan-application-form-block .loan-application-form-wizard .wizard-button-n
 main .loan-application-form-block .loan-application-form-wizard .submit-wrapper button:hover,
 main .loan-calculator button[type='submit']:hover {
     background: var(--main-accent-hover, var(--link-hover-color)) !important;
-    background-color: var(--main-accent-hover, var(--link-hover-color)) !important;
     border-color: var(--main-accent-hover, var(--link-hover-color)) !important;
 }
 
@@ -161,7 +159,7 @@ main .loan-application-form-block .wizard-menu-active-item {
     border-color: var(--main-accent-color) !important;
 }
 
-body.citi-signal-theme main .form input:not([type='checkbox']):not([type='radio']):not([type='file']),
+body.citi-signal-theme main .form input:not([type='checkbox'], [type='radio'], [type='file']),
 body.citi-signal-theme main .form select {
     height: 32px;
     min-height: 32px;

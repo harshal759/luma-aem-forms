@@ -35,7 +35,6 @@ body.luma-theme .form {
   --form-button-border: 0;
   --form-radius: 6px;
   --form-button-radius: 4px;
-
   --dark-color: #ccc;
   --link-color: #2874f0;
 }
@@ -589,6 +588,7 @@ body.luma-theme main .form.checkout .submit-wrapper button {
    name here. Only the title and the two group headings are styled by name, until a CSS class is set on
    them in the AEM form. */
 
+/* stylelint-disable-next-line no-duplicate-selectors -- kept here so the cascade order stays the same */
 body.luma-theme main .form.checkout form {
   column-gap: 40px;
 }

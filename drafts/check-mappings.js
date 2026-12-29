@@ -3,8 +3,10 @@
  * component-filters.json) against the markup the blocks have AFTER they are decorated.
  *
  * Use: serve this repo with a local server that wraps drafts/*.html in head.html (or `aem up`),
- * open /drafts/ue-mapping-test, wait for the blocks to load, then run `await runMappingCheck()` in the
- * console (the local server adds this file to the page; `await runMappingCheck(true)` also lists the OK lines).
+ * open /drafts/ue-mapping-test, wait for the blocks to load, then run `await runMappingCheck()` in
+ * the
+ * console (the local server adds this file to the page; `await runMappingCheck(true)` also lists
+ * the OK lines).
  * It returns one line per finding.
  *
  * What it checks:

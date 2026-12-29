@@ -6,7 +6,8 @@ const ENABLE_SHEET_POST_SUBMIT = false;
 
 /**
  * The submitted values by field name, read before the form is reset. The ids AEM puts in front of
- * a radio group name (radiobutton-1a2b3c_paymentType) are removed so the names match the data layer.
+ * a radio group name (radiobutton-1a2b3c_paymentType) are removed so the names match the data
+ * layer.
  */
 function readSubmittedValues(form) {
   const values = {};
@@ -21,8 +22,10 @@ export async function submitSuccess(e, form) {
   const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
   const thankYouMsg = form.dataset.thankYouMsg || payload?.body?.thankYouMessage;
   const message = form.dataset.successMessage || '';
-  // save the visitor, webhook, data sheet (scripts/form-post-submit.js). With a success-message row the message is
-  // shown as a toast and, when a redirect is set, the module opens the page after it. Without the row the redirect
+  // save the visitor, webhook, data sheet (scripts/form-post-submit.js). With a success-message
+  //   row the message is
+  // shown as a toast and, when a redirect is set, the module opens the page after it. Without the
+  //   row the redirect
   // and the thank-you message stay below, as AEM sets them.
   const values = readSubmittedValues(form);
   let redirectTo = '';

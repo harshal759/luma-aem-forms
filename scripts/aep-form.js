@@ -4,14 +4,17 @@
 //   submit-event | formSubmit
 //   form-id | join-luma-plus-action
 //   consent-path | joinLumaLoyaltyConsent   (optional, set on submit)
-//   consent-value | true                    (optional, 'true' / 'false' sets a boolean, otherwise the string 'true')
+//   consent-value | true                    (optional, 'true' / 'false' sets a boolean, otherwise
+//     the string 'true')
 //   identity | true                         (optional, stores the email as the Launch identity)
-//   reset | product                         (optional, comma list of data layer objects to empty on submit)
+//   reset | product                         (optional, comma list of data layer objects to empty
+//     on submit)
 //   prefill | true                          (optional, fills the fields from the data layer)
 //   start-event | form-start                (optional)
 //   abandon-event | form-abandoned          (optional)
 //   success-message | Thank you. ...        (optional, shown as a popup)
-//   lookup | a.b -> c.d: x=1, y=2          (optional, sets c.d from the value of a.b, for example a shipping amount)
+//   lookup | a.b -> c.d: x=1, y=2          (optional, sets c.d from the value of a.b, for example
+//     a shipping amount)
 //
 // Field names in the form sheet:
 //   person.name.firstName   a name with a dot is a data layer path
@@ -74,7 +77,8 @@ function applyLookup(updates, lookup) {
 
 /**
  * Turns { 'person.name.firstName': 'Jo' } into { person: { name: { firstName: 'Jo' } } }.
- * A name with a dot, or starting with @, is a data layer path. Any other name stays a form-only field.
+ * A name with a dot, or starting with @, is a data layer path. Any other name stays a form-only
+ * field.
  */
 function toDataLayerUpdates(form, payload, config) {
   const updates = {};
@@ -95,7 +99,10 @@ function pushValues(form, payload, config) {
   if (updates && typeof window.updateDataLayer === 'function') window.updateDataLayer(updates);
 }
 
-/** Stores the email so the Launch "Profile - Email" data element resolves (same as the Luma join-us block). */
+/**
+ * Stores the email so the Launch "Profile - Email" data element resolves (same as the Luma join-us
+ * block).
+ */
 export function setLaunchEmail(email) {
   const value = String(email || '').trim();
   if (!value) return;

@@ -96,6 +96,7 @@
   aspect-ratio: 4 / 3;
 }
 
+/* stylelint-disable-next-line no-duplicate-selectors -- kept here so the cascade order stays the same */
 .search ul.search-results > li > a {
   padding-bottom: 16px;
 }

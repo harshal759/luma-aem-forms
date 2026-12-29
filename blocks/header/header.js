@@ -246,8 +246,10 @@ function addCartIcon(navTools) {
 }
 
 /**
- * Shows a profile button (icon, first name, Sign out menu) in place of the Sign In link while the visitor
- * is signed in, as on luma.adobedemosystem.com. The signed-in flag is set by scripts/form-post-submit.js,
+ * Shows a profile button (icon, first name, Sign out menu) in place of the Sign In link while the
+ * visitor
+ * is signed in, as on luma.adobedemosystem.com. The signed-in flag is set by scripts/form-post-
+ * submit.js,
  * and the button follows the sign-in and sign-out without a reload.
  * @param {Element} navTools The nav tools section
  */

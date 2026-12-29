@@ -58,7 +58,8 @@ export function buildFormDataLayerUpdates(form, fieldMap) {
       element = form.elements[fieldName];
     }
     if (!element) return;
-    const rawValue = element.type === 'checkbox' ? (element.checked ? element.value : '') : element.value;
+    let rawValue = element.value;
+    if (element.type === 'checkbox') rawValue = element.checked ? element.value : '';
     const value = normalizeValue(rawValue);
     if (!hasData(value)) return;
     setNestedValue(updates, path, value);
@@ -76,7 +77,8 @@ export function syncFormDataLayer(form, fieldMap) {
   window.updateDataLayer(updates);
 }
 
-// Fields that must never reach the data layer (Launch and the Web SDK read it), whatever the form calls them.
+// Fields that must never reach the data layer (Launch and the Web SDK read it), whatever the form
+//   calls them.
 const SENSITIVE_FIELD = /(^|\.)(pass(word|code|phrase)?|pwd|secret|cvv|cvc|cardnumber|securitycode)$/i;
 
 /**

@@ -29,10 +29,6 @@ const logWarn = (...args) => console.warn('[Promotion]', ...args);
 // eslint-disable-next-line no-console
 const logError = (...args) => console.error('[Promotion]', ...args);
 
-function isAuthorEnvironment() {
-  return window?.location?.origin?.includes('author') ?? false;
-}
-
 /* ────────────────────────────────────────────
  * Normalise Target offer JSON into the same
  * CF item shape used by AEM GraphQL
@@ -292,7 +288,8 @@ async function fetchTargetOffer(mbox) {
 const configRows = new WeakMap();
 
 /**
- * Replaces what the block shows, keeping the authored rows (hidden) in front so UE/DA can still edit them.
+ * Replaces what the block shows, keeping the authored rows (hidden) in front so UE/DA can still
+ * edit them.
  */
 function setBlockContent(block, ...nodes) {
   block.replaceChildren(...(configRows.get(block) || []), ...nodes);
@@ -432,21 +429,21 @@ export default async function decorate(block) {
     isAuthor, hostname, aemAuthorUrl, aemPublishUrl,
   });
 
-  //if (!contentPath) {
-    //logWarn('No content path configured');
-    if (isAuthor) {
-      const placeholder = document.createElement('div');
-      placeholder.innerHTML = `<div class="promotion-card promotion-placeholder">
+  // if (!contentPath) {
+  // logWarn('No content path configured');
+  if (isAuthor) {
+    const placeholder = document.createElement('div');
+    placeholder.innerHTML = `<div class="promotion-card promotion-placeholder">
         <div class="promotion-content">
           <p class="promotion-subtitle">Adobe Target Personalization</p>
           <h3 class="promotion-title">Promotion Block</h3>
           <p class="promotion-description">This is the default promotion text. At runtime, Adobe Target will replace this with a personalized offer as per your audience and offer configuration. (Default mbox is: <strong>${mboxName}</strong>).</p>
         </div>
       </div>`;
-      setBlockContent(block, placeholder.firstElementChild);
-    }
-    //return;
-  //}
+    setBlockContent(block, placeholder.firstElementChild);
+  }
+  // return;
+  // }
 
   try {
     const cfItem = await fetchContentFragment(

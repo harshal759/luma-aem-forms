@@ -55,7 +55,7 @@ main .feedback .feedback-star:focus-visible {
   outline: none;
 }
 
-@media (max-width: 900px) {
+@media (width <= 900px) {
   main .feedback .feedback-list {
     gap: 3rem;
   }

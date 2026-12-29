@@ -64,16 +64,18 @@ function applyEcidToDataLayer() {
   if (!_dataLayer || !_dataLayer._demosystem4) return;
   const ecid = getEcidFromSession();
   if (!_dataLayer._demosystem4.identification) _dataLayer._demosystem4.identification = {};
-  const core = _dataLayer._demosystem4.identification.core;
+  const { core } = _dataLayer._demosystem4.identification;
   if (!core) {
-    _dataLayer._demosystem4.identification.core = { ecid: '', email: null, loyaltyId: '', isMember: 'n' };
+    _dataLayer._demosystem4.identification.core = {
+      ecid: '', email: null, loyaltyId: '', isMember: 'n',
+    };
   }
   _dataLayer._demosystem4.identification.core.ecid = ecid || _dataLayer._demosystem4.identification.core.ecid || '';
 }
 
 function normalizeDemosystem4Email() {
   if (!_dataLayer?._demosystem4?.identification?.core) return;
-  const core = _dataLayer._demosystem4.identification.core;
+  const { core } = _dataLayer._demosystem4.identification;
   if (core.email === '') core.email = null;
 }
 
@@ -99,7 +101,7 @@ function dispatchDataLayerEvent(eventType = 'initialized') {
         dataLayer: JSON.parse(JSON.stringify(_dataLayer)),
         type: eventType,
       },
-    })
+    }),
   );
 }
 
@@ -148,7 +150,6 @@ function executeAddToCart(productData) {
 
   if (currentCart.products[productKey]) {
     const currentQty = parseInt(currentCart.products[productKey].quantity, 10) || 0;
-    const existingUnitPrice = Number(currentCart.products[productKey].price) || unitPrice;
     const nextQty = currentQty + quantityToAdd;
     currentCart.products[productKey].quantity = nextQty;
   } else {
@@ -223,6 +224,7 @@ async function getInitialDataLayerFromDataElements() {
   return {};
 }
 
+// eslint-disable-next-line import/prefer-default-export
 export async function buildCustomDataLayer() {
   try {
     const savedDataLayer = localStorage.getItem(STORAGE_KEY);
@@ -355,6 +357,7 @@ window.getDataLayerProperty = function (path) {
   if (!path) return JSON.parse(JSON.stringify(_dataLayer));
   const keys = path.split('.');
   let value = _dataLayer;
+  // eslint-disable-next-line no-restricted-syntax
   for (const key of keys) {
     if (value && typeof value === 'object' && key in value) {
       value = value[key];

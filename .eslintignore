@@ -1,2 +1,7 @@
 helix-importer-ui
 *.min.js
+# vendored / generated code
+scripts/at-lsig.js
+blocks/form/rules/model/
+blocks/form/rules/formula/
+deps/lit/dist/

@@ -119,7 +119,8 @@ function renderGrid(products, columns, options) {
 }
 
 /**
- * Renders the products as a sliding row (style: slider): a few cards at a time, arrows move one card.
+ * Renders the products as a sliding row (style: slider): a few cards at a time, arrows move one
+ * card.
  * It scrolls natively, so touch swipe and keyboard scrolling work too.
  * @param {object[]} products Rows to show
  * @param {number} columns Cards visible at once on wide screens

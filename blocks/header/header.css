@@ -10,11 +10,9 @@ header .nav-wrapper {
 
 header nav {
   box-sizing: border-box;
-  display: grid;
   grid-template:
     'hamburger brand tools' var(--nav-height)
     'sections sections sections' 1fr / auto 1fr auto;
-  align-items: center;
   gap: 0 24px;
   margin: auto;
   max-width: 1248px;
@@ -64,6 +62,7 @@ header nav p {
 header nav a:any-link {
   color: currentcolor;
 }
+
 header nav a::after, header nav a:hover::after, header nav a.button::after {
   content: '';
 }
@@ -175,7 +174,6 @@ header nav .nav-sections {
 }
 
 header nav[aria-expanded='true'] .nav-sections {
-  visibility: visible;
   align-self: start;
   display: flex;
   visibility: visible;
@@ -195,10 +193,11 @@ header nav .nav-sections ul > li {
 
 header nav .nav-sections ul > li > a {  
   font-size: 18px;
-  color: #ffffff;
+  color: #fff;
   text-decoration: none;
   font-family: var(--body-font-family);
 }
+
 header nav .nav-sections ul > li > a:hover {
   color: var(--main-accent-color);
 }
@@ -285,7 +284,7 @@ header nav .nav-sections ul > li > ul > li {
   header nav .nav-sections .default-content-wrapper > ul > li {
     flex: 0 1 auto;
     position: relative;
-    color: #ffffff;
+    color: #fff;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul {
@@ -425,9 +424,7 @@ html[dir="rtl"] .search-input-container input[type="search"]::-webkit-search-can
 
 /* Responsive Styles */
 @media (width < 900px) {
-
   header nav[aria-expanded='true'] .nav-sections {
-    visibility: visible;
     align-self: start;
     display: flex;
     visibility: visible;
@@ -500,8 +497,7 @@ header nav .nav-search .nav-search-toggle {
   border-radius: 0;
   background: var(--text-color);
   cursor: pointer;
-  -webkit-mask: url(/icons/search.svg) no-repeat center / contain;
-  mask: url(/icons/search.svg) no-repeat center / contain;
+  mask: url("/icons/search.svg") no-repeat center / contain;
 }
 
 header nav .nav-search .nav-search-toggle:hover {

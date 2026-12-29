@@ -1,6 +1,7 @@
 // ==========================================
 // Custom Events for Launch
-// Fires "page-view" when dataLayer is ready; dispatchCustomEvent(eventName) used by blocks (registration, sign-in, join-us, flight-search).
+// Fires "page-view" when dataLayer is ready; dispatchCustomEvent(eventName) used by blocks
+//   (registration, sign-in, join-us, flight-search).
 // ==========================================
 
 const LAUNCH_WAIT_TIMEOUT_MS = 10000;
@@ -179,6 +180,6 @@ export async function initializeCustomEvents() {
     });
     firePageViewWhenReady();
   } catch (error) {
-    console.error("Error initializing custom events:", error);
+    console.error('Error initializing custom events:', error);
   }
 }
