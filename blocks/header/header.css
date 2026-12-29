@@ -632,4 +632,13 @@ header nav > .TopRibbon .TopRibbon__content {
 header nav > .TopRibbon .TopRibbon__image {
   height: 30px;
 }
+
+/* wrapping stops the mobile row from shrinking: let the brand take what is left so
+   hamburger, logo and tools stay on one line under the ribbon */
+@media (width < 900px) {
+  header nav:has(> .TopRibbon) .nav-brand {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
 /* stylelint-enable selector-class-pattern */
