@@ -63,15 +63,26 @@ export function findProduct(products, productId) {
 }
 
 /**
- * Turns a tag id into a display label, matching the reference site.
- * lumaproducts:men/tops -> "Men / tops"
- * @param {string} category Tag id
+ * Reads the tag ids of a product's category: one tag (lumaproducts:women/bottoms), several tags
+ * joined by commas, spaces or new lines, or an array of tags (multi-select).
+ * @param {string|string[]} category Category value from the index or da-sc
+ * @returns {string[]} Tag ids
+ */
+export function productCategories(category) {
+  return [category].flat()
+    .flatMap((value) => String(value || '').split(/[\s,;]+/))
+    .filter((tag) => tag.includes(':'));
+}
+
+/**
+ * Turns tag ids into a display label, matching the reference site.
+ * lumaproducts:men/tops -> "Men / tops"; [luma:women, luma:bottoms] -> "Women / bottoms"
+ * @param {string|string[]} category Tag id(s)
  * @returns {string} Label
  */
 export function formatCategory(category = '') {
-  const label = category.split(':').pop().replace(/-/g, ' ');
-  return label
-    .split('/')
+  return productCategories(category)
+    .flatMap((tag) => tag.split(':').pop().replace(/-/g, ' ').split('/'))
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part, i) => (i === 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part))
@@ -117,9 +128,19 @@ export function productPicture(image, alt, eager = false, breakpoints = [{ width
     placeholder.setAttribute('aria-label', alt || 'No image available');
     return placeholder;
   }
+  const url = new URL(image, window.location.href);
+  // Images picked from AEM Assets (or any other host) are served by that host as they are.
+  if (url.origin !== window.location.origin && !/\.aem\.(page|live)$/.test(url.hostname)) {
+    const picture = document.createElement('picture');
+    const img = document.createElement('img');
+    img.src = url.href;
+    img.alt = alt || '';
+    img.loading = eager ? 'eager' : 'lazy';
+    picture.append(img);
+    return picture;
+  }
   // Index image URLs point at the live host; keep the path so it loads from this host.
-  const { pathname } = new URL(image, window.location.href);
-  return createOptimizedPicture(pathname, alt, eager, breakpoints);
+  return createOptimizedPicture(url.pathname, alt, eager, breakpoints);
 }
 
 /**

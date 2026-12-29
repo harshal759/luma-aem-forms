@@ -330,6 +330,10 @@ export default async function decorate(block) {
     if (section) section.classList.add(`nav-${c}`);
   });
 
+  // Section metadata Style "TopRibbon" arrives lower-cased; experience decisioning fills
+  // `.TopRibbon` (the class the reference site uses), so give the section that exact class.
+  nav.querySelector(':scope > .topribbon')?.classList.add('TopRibbon');
+
   const navBrand = nav.querySelector('.nav-brand');
   const brandLink = navBrand.querySelector('.button');
   if (brandLink) {

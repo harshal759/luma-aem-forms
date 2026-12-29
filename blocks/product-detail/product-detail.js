@@ -5,6 +5,7 @@ import {
   findProduct,
   formatCategory,
   formatPrice,
+  productCategories,
   productUrl,
   productPicture,
   cartItem,
@@ -86,8 +87,11 @@ function createQuantity(max) {
  * @returns {HTMLElement|null}
  */
 function createRelated(products, product, title, detailPage) {
+  // related = the same set of category tags
+  const key = (p) => productCategories(p.category).map((t) => t.toLowerCase()).sort().join();
+  const productKey = key(product);
   const related = products
-    .filter((p) => p.path !== product.path && p.category && p.category === product.category)
+    .filter((p) => p.path !== product.path && productKey && key(p) === productKey)
     .slice(0, MAX_RELATED);
   if (!related.length) return null;
 
@@ -168,7 +172,8 @@ export default async function decorate(block) {
   const product = {
     ...row,
     description: doc?.description || row.description,
-    imageAlt: doc?.damImageURL?.alt || row.imageAlt || row.name,
+    // the schema field was damImageURL; it is now image
+    imageAlt: (doc?.image || doc?.damImageURL)?.alt || row.imageAlt || row.name,
   };
   document.title = product.name;
 

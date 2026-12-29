@@ -3,6 +3,7 @@ import {
   fetchProducts,
   findProduct,
   formatCategory,
+  productCategories,
   productUrl,
   productPicture,
   cartItem,
@@ -35,8 +36,8 @@ function filterProducts(products, folder, categories) {
   return products.filter((p) => {
     if (folder && !p.path.startsWith(`${folder}/`)) return false;
     if (categories.length) {
-      const cat = (p.category || '').toLowerCase();
-      return categories.some((c) => cat === c || cat.startsWith(`${c}/`));
+      const tags = productCategories(p.category).map((t) => t.toLowerCase());
+      return categories.some((c) => tags.some((t) => t === c || t.startsWith(`${c}/`)));
     }
     return true;
   });
