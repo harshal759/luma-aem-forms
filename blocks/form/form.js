@@ -3,7 +3,6 @@ import transferRepeatableDOM, { insertAddButton, insertRemoveButton } from './co
 import { emailPattern, getSubmitBaseUrl, SUBMISSION_SERVICE } from './constant.js';
 import GoogleReCaptcha from './integrations/recaptcha.js';
 import componentDecorator from './mappings.js';
-import { handleSubmit } from './submit.js';
 import DocBasedFormToAF from './transform.js';
 import {
   checkValidation,
@@ -498,7 +497,8 @@ function addRequestContextToForm(formDef) {
 
 /**
  * Reads and removes an optional key | value row of the block, for example
- * redirect | /en/order-summary (the page to open after a successful submit, it wins over the redirect
+ * redirect | /en/order-summary (the page to open after a successful submit, it wins over the
+ * redirect
  * URL set in AEM) or success-message | Sign-in successful! (shown as a toast after a submit).
  */
 function takeRow(block, key) {
@@ -510,7 +510,8 @@ function takeRow(block, key) {
 }
 
 /**
- * Reads and removes the optional post-submit rows (form-type, webhook, webhook-form-id, button-data,
+ * Reads and removes the optional post-submit rows (form-type, webhook, webhook-form-id, button-
+ * data,
  * redirect-delay), see scripts/form-post-submit.js. The form type is worked out from the form title
  * when it is not authored.
  */
@@ -603,7 +604,8 @@ export default async function decorate(block) {
     form.dataset.redirectUrl = redirect || formDef.redirectUrl || '';
     form.dataset.successMessage = successMessage;
     form.dataset.thankYouMsg = formDef.thankYouMsg || '';
-    // the form title, or the last part of the form path, tells the type (luma-sign-in, luma-checkout, ...)
+    // the form title, or the last part of the form path, tells the type (luma-sign-in, luma-
+    //   checkout, ...)
     // unless form-type is authored
     const formName = formDef.title || pathname?.split('/').filter(Boolean).pop() || '';
     form.dataset.postSubmit = JSON.stringify({ ...postSubmit, 'form-id': formName });

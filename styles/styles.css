@@ -28,17 +28,17 @@
 
 :root {
   /* colors */
-  --background-color: var(--brand-background-color, #ffffff);
+  --background-color: var(--brand-background-color, #fff);
   --dark-color: var(--brand-dark-color, #131313);
   --light-color: var(--brand-light-color, #dcdcdc);
   --text-color: var(--brand-text-color, #131313);
-  --text-light: var(--brand-light-text-color, #ffffff);
-  --text-disabled:rgb(113, 113, 113);
+  --text-light: var(--brand-light-text-color, #fff);
+  --text-disabled:rgb(113 113 113);
   --link-color: var(--brand-link-color, #131313);
   --link-hover-color: var(--brand-link-hover-color, #ffc719);
   --main-accent-color: var(--brand-theme-color, #ffc719);
-  --dark-color-opacity: rgba(0, 0, 0, 0.55);
-  --light-color-opacity: rgba(255, 255, 255, 0.5);
+  --dark-color-opacity: rgb(0 0 0 / 55%);
+  --light-color-opacity: rgb(255 255 255 / 50%);
 
   /* fonts */
   --body-font-family: 'Adobe Clean', roboto, roboto-fallback, sans-serif;
@@ -305,26 +305,30 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
 }
 
 body.appear {
   display: block;
 }
+
 body.gray-theme {
   filter: grayscale(100%);
 }
+
 body.red-theme {
-  --link-hover-color: #ff0000;
-  --main-accent-color: #ff0000;
+  --link-hover-color: #f00;
+  --main-accent-color: #f00;
 }
+
 body.blue-theme {
-  --link-hover-color: #0000ff;
-  --main-accent-color: #0000ff;
+  --link-hover-color: #00f;
+  --main-accent-color: #00f;
 }
+
 body.green-theme {
-  --link-hover-color: #00ff00;
-  --main-accent-color: #00ff00;
+  --link-hover-color: #0f0;
+  --main-accent-color: #0f0;
 }
 
 header {
@@ -428,6 +432,7 @@ button {
 }
 
 /* links */
+
 /* buttons */
 a, a:any-link, a.button:any-link,
 button {
@@ -435,7 +440,6 @@ button {
   padding: 0;
   background-color: transparent;
   color: var(--link-color);
-  text-decoration: none;
   outline: none;
   border: none;
   border-radius: 0;
@@ -484,6 +488,7 @@ button.button:disabled {
   cursor: not-allowed;
   pointer-events: none;
 }
+
 a:hover,
 a:focus,
 a.button:hover,
@@ -492,6 +497,7 @@ a.button:focus {
   text-decoration: underline;
   cursor: pointer;
 }
+
 a:hover::after,
 a:focus::after,
 a.button:hover::after,
@@ -504,6 +510,7 @@ button:disabled:hover {
   color: var(--text-disabled);
   cursor: unset;
 }
+
 button:disabled::after,
 button:disabled:hover::after {
   color: var(--text-disabled);
@@ -616,6 +623,7 @@ main picture {
 	position: relative;
   overflow: hidden;
 }
+
 main picture::before {
 	position: absolute;
 	top: 0;
@@ -625,25 +633,26 @@ main picture::before {
 	content: '';
 	width: 50%;
 	height: 100%;
-	background: -webkit-linear-gradient(left, rgba(255,255,255,0) 0%, rgba(255,255,255,.3) 100%);
-	background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,.3) 100%);
-	-webkit-transform: skewX(-25deg);
+	background: linear-gradient(to right, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 30%) 100%);
 	transform: skewX(-25deg);
 }
+
 main picture:hover::before {
-	-webkit-animation: shine .75s;
 	animation: shine .75s;
 }
-@-webkit-keyframes shine {
-	100% {
-		left: 125%;
-	}
-}
+
 @keyframes shine {
 	100% {
 		left: 125%;
 	}
 }
+
+@keyframes shine {
+	100% {
+		left: 125%;
+	}
+}
+
 /* Image Hover Effect Shine - end */
 
 
@@ -656,16 +665,14 @@ html {
   overflow-x: hidden;
 }
 
+/* stylelint-disable-next-line no-duplicate-selectors -- kept here so the cascade order stays the same */
 body {
   height: 100vh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  -webkit-perspective: 1px;
+  overflow: hidden auto;
   perspective: 1px;
 }
 
 main {
-  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
 }
 
@@ -676,24 +683,27 @@ main .hero-container {
 }
 
 main .hero-container > .hero-wrapper {
-  -webkit-transform: translateZ(-1px) scale(2);
   transform: translateZ(-1px) scale(2);
 }
+
 main .cards-container {
-  -webkit-transform: translateZ(0);
   transform: translateZ(0);
 }
+
 .adobe-ue-edit header, .adobe-ue-preview header {
   position: initial;
 }
+
 .adobe-ue-edit body, .adobe-ue-preview body {
   height: initial;
   perspective: initial;
   overflow: initial;
 }
+
 .adobe-ue-edit main, .adobe-ue-preview main {
   min-height: 100px;
 }
+
 .adobe-ue-edit main .hero-container, .adobe-ue-preview main .hero-container {
   margin: initial !important;
   transform: initial;
@@ -703,9 +713,11 @@ main .cards-container {
 .adobe-ue-preview main .hero-container > .hero-wrapper {
   transform: initial;
 }
+
 .adobe-ue-edit main .cards-container, .adobe-ue-preview main .cards-container {
   transform: initial;
 }
+
 /* Parallax effect - End */
 
 
@@ -850,6 +862,7 @@ main .section[data-sec-full-width="true"] {
   width: 100%;
   max-width: 100%;
 }
+
 main > .section[data-sec-full-width="true"] > div {
   max-width: 100%;
   margin: 0;
@@ -861,14 +874,17 @@ main > .section[data-sec-full-width="true"] > div {
 main .section.bg-default {
   background-color: var(--background-color);
 }
+
 main .section.bg-theme {  
   background-color: var(--main-accent-color);
   color: var(--text-color);
 }
+
 main .section.bg-dark {
   background-color: var(--dark-color);
   color: var(--text-light); 
 }
+
 main .section.bg-light {
   background-color: var(--light-color);
   color: var(--text-color);
@@ -878,13 +894,12 @@ main .section.bg-light {
 
 
 /* Responsive styles- start */
-@media (max-width: 1024px) {
+@media (width <= 1024px) {
   :root {
     /* Adjust font sizes for mobile */
     --body-font-size-m: 18px;
     --body-font-size-s: 16px;
     --body-font-size-xs: 14px;
-    
     --heading-font-size-xxl: 40px;
     --heading-font-size-xl: 34px; 
     --heading-font-size-l: 28px;
@@ -907,13 +922,12 @@ main .section.bg-light {
 
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   :root {
     /* Further reduce sizes for small mobile */
     --body-font-size-m: 16px;
     --body-font-size-s: 14px;
     --body-font-size-xs: 12px;
-    
     --heading-font-size-xxl: 32px;
     --heading-font-size-xl: 28px;
     --heading-font-size-l: 24px;
@@ -946,7 +960,7 @@ table {
 }
 
 /* Ensure proper box sizing */
-*, *:before, *:after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -959,20 +973,23 @@ table {
   --link-color: #000;
   --text-light: #fff;
   --heading-font-size-xxl: 28px;
+
   overflow: auto;
 }
 
 body.luma-theme {
   overflow: auto;
+
   /* No parallax scroller on Luma pages: the window scrolls, so the fixed header stays put. */
   height: auto;
-  -webkit-perspective: none;
   perspective: none;
 }
+
 .adobe-ue-edit body.luma-theme,
 .adobe-ue-preview body.luma-theme {
   height: initial;
 }
+
 /* Like luma.adobedemosystem.com: the header floats over the page and the first section's 144px
    top padding clears it, so the hero does not sit under a second 90px of header space. */
 body.luma-theme header {
@@ -981,53 +998,65 @@ body.luma-theme header {
   min-height: 90px;
   width: 100%;
 }
+
 .adobe-ue-edit body.luma-theme header,
 .adobe-ue-preview body.luma-theme header {
   position: relative;
 }
+
 /* The form sections were tuned with the header taking its own 90px, so keep that space under the floating header. */
-:root:not(.adobe-ue-edit):not(.adobe-ue-preview) body.luma-theme main > .section:has(> .form-wrapper) {
+:root:not(.adobe-ue-edit, .adobe-ue-preview) body.luma-theme main > .section:has(> .form-wrapper) {
   margin-top: 90px;
 }
+
 body.luma-theme header .header.block {
   height: 100%;
 }
+
 body.luma-theme header .nav-wrapper {
   height: 100%;
   background-color: #fff;
   position: static;
 }
+
 body.luma-theme header .nav-wrapper nav {
   height: 100%;
   max-width: 1200px;
   align-items: center;
   padding: 0;
 }
-@media screen and (max-width: 900px) {
+
+@media screen and (width <= 900px) {
   body.luma-theme header .nav-wrapper nav {
     padding: 0 16px;
   }
 }
+
 body.luma-theme header .nav-wrapper nav .nav-hamburger button {
   color: var(--text-color);
 }
+
 body.luma-theme header .nav-wrapper nav .nav-brand img {
   display: block;
 }
+
 body.luma-theme header .nav-wrapper nav .nav-sections .default-content-wrapper ul li a {
   display: block;
   color: #000;
   font-family: var(--heading-font-family);
   font-size: 1.1rem;
 }
+
 body.luma-theme header .nav-wrapper nav .nav-sections .default-content-wrapper ul li a:hover {
   color: var(--main-accent-color);
 }
+
 body.luma-theme header .nav-wrapper nav .nav-sections .default-content-wrapper ul li a:hover::before {
   content: unset;
 }
-@media screen and (max-width: 900px) {
-  body.luma-theme header .nav-wrapper nav[aria-expanded=true]::after {
+
+@media screen and (width <= 900px) {
+  body.luma-theme header .nav-wrapper nav[aria-expanded="true"]::after {
     content: "";
     position: absolute;
     left: 0;
@@ -1036,147 +1065,176 @@ body.luma-theme header .nav-wrapper nav .nav-sections .default-content-wrapper u
     z-index: 111111;
     background-color: var(--dark-color-opacity);
   }
-  body.luma-theme header .nav-wrapper nav[aria-expanded=true] .nav-sections {
+
+  body.luma-theme header .nav-wrapper nav[aria-expanded="true"] .nav-sections {
     background-color: #fff;
   }
 }
-body.luma-theme header .nav-wrapper nav .nav-tools .default-content-wrapper a[href*=sign] {
+
+body.luma-theme header .nav-wrapper nav .nav-tools .default-content-wrapper a[href*="sign"] {
   display: block;
   text-align: center;
   border: 1px solid #000;
   padding: 10px 25px;
 }
-body.luma-theme header .nav-wrapper nav .nav-tools .default-content-wrapper a[href*=sign]::after {
+
+body.luma-theme header .nav-wrapper nav .nav-tools .default-content-wrapper a[href*="sign"]::after {
   content: unset;
 }
-body.luma-theme header .nav-wrapper nav .nav-tools .default-content-wrapper a[href*=sign]:hover {
+
+body.luma-theme header .nav-wrapper nav .nav-tools .default-content-wrapper a[href*="sign"]:hover {
   text-decoration: unset;
 }
+
 body.luma-theme main {
   transform-style: unset;
 }
+
 body.luma-theme main .section:first-child {
   padding-top: 144px;
 }
+
 body.luma-theme main .section > div {
   max-width: 1200px;
 }
-@media screen and (max-width: 900px) {
+
+@media screen and (width <= 900px) {
   body.luma-theme main .section > div {
     padding: 0 16px;
   }
 }
+
 body.luma-theme main .hero-container {
   transform: unset;
   transform-style: unset;
 }
+
 /* The parallax scale sits on the hero wrapper on this site, so the Luma theme turns it off there too. */
 body.luma-theme main .hero-container > .hero-wrapper {
   transform: unset;
 }
+
 body.luma-theme main .hero-container .hero {
   min-height: 500px;
   height: 500px;
 }
+
 body.luma-theme main .hero-container .hero.block div:nth-child(2) {
   max-width: 600px;
 }
+
 body.luma-theme main .hero-container .hero div:nth-child(2) h1, body.luma-theme main .hero-container .hero div:nth-child(2) h2, body.luma-theme main .hero-container .hero div:nth-child(2) h3, body.luma-theme main .hero-container .hero div:nth-child(2) h4, body.luma-theme main .hero-container .hero div:nth-child(2) h5, body.luma-theme main .hero-container .hero div:nth-child(2) h6, body.luma-theme main .hero-container .hero div:nth-child(2) p {
   text-align: right;
   margin-bottom: 20px;
 }
+
 body.luma-theme main .hero-container .hero div:nth-child(2) h2 {
   font-size: 28px;
 }
+
 body.luma-theme main .hero-container .hero div:nth-child(2) a {
   display: block;
   background-color: var(--main-accent-color);
   color: var(--text-light);
-  width: -moz-fit-content;
   width: fit-content;
   padding: 12px 24px;
   border: 2px solid var(--main-accent-color);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
   border-radius: 4px;
   margin: 30px 0 20px auto;
   transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
+
 body.luma-theme main .hero-container .hero div:nth-child(2) a::after {
   content: unset;
 }
+
 body.luma-theme main .hero-container .hero div:nth-child(2) a:hover {
   text-decoration: unset;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgb(255 255 255 / 10%);
   border-color: var(--text-light);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 30%);
   transform: translateY(-1px);
 }
+
 body.luma-theme main .section.feature-support > div {
   padding: 0;
 }
-@media screen and (max-width: 900px) {
+
+@media screen and (width <= 900px) {
   body.luma-theme main .section.feature-support > div {
     padding: 0 20px;
   }
 }
+
 body.luma-theme main .section.feature-support .cards-wrapper .cards.block ul {
   gap: 20px;
 }
+
 body.luma-theme main .section.feature-support .cards-wrapper .cards.block ul li {
   position: relative;
   border: 1px solid var(--light-color);
 }
+
 body.luma-theme main .section.feature-support .cards-wrapper .cards.block ul li .cards-card-body {
   background-color: transparent;
 }
+
 body.luma-theme main .section.feature-support .cards-wrapper .cards.block ul li .cards-card-body p {
   width: 50%;
-  font-family: "Adobe Clean Black";
+  font-family: "Adobe Clean Black", sans-serif;
   margin: 10px 0;
   line-height: 24px;
   font-size: 1.1rem;
   font-weight: 800;
   color: var(--text-light);
 }
+
 body.luma-theme main .section.feature-support .cards-wrapper .cards.block ul li .cards-card-body a {
   display: block;
   background-color: var(--main-accent-color);
   color: var(--text-light);
-  width: -moz-fit-content;
   width: fit-content;
   padding: 12px 24px;
   border: 2px solid var(--main-accent-color);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
   border-radius: 4px;
   margin: 20px 5px 10px;
   transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
+
 body.luma-theme main .section.feature-support .cards-wrapper .cards.block ul li .cards-card-body a::after {
   content: unset;
 }
+
 body.luma-theme main .section.feature-support .cards-wrapper .cards.block ul li .cards-card-body a:hover {
   text-decoration: unset;
   background-color: transparent;
   border-color: var(--text-light);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 30%);
   transform: translateY(-1px);
 }
+
 body.luma-theme main .section.feature-cards .cards-wrapper {
-  padding: 0px;
+  padding: 0;
 }
-@media screen and (max-width: 900px) {
+
+@media screen and (width <= 900px) {
   body.luma-theme main .section.feature-cards .cards-wrapper {
     padding: 0 16px;
   }
 }
+
 body.luma-theme main .section.feature-cards .cards {
   padding: 0;
   margin: 0;
   margin-top: 20px;
 }
+
 body.luma-theme main .section.feature-cards .cards li {
   height: 75px;
 }
+
 body.luma-theme main .section.feature-cards .cards > ul {
   display: flex;
   justify-content: space-around;
@@ -1185,6 +1243,7 @@ body.luma-theme main .section.feature-cards .cards > ul {
   margin: 0;
   list-style: none;
 }
+
 body.luma-theme main .section.feature-cards .cards > ul > li {
   flex: 1;
   display: flex;
@@ -1199,6 +1258,7 @@ body.luma-theme main .section.feature-cards .cards > ul > li {
   margin: 0;
   width: 384px;
 }
+
 body.luma-theme main .section.feature-cards .cards > ul > li .cards-card-image {
   flex-shrink: 0;
   width: 40px;
@@ -1207,73 +1267,85 @@ body.luma-theme main .section.feature-cards .cards > ul > li .cards-card-image {
   flex-grow: unset !important;
   flex-basis: unset !important;
 }
+
 body.luma-theme main .section.feature-cards .cards > ul > li .cards-card-image img {
   min-height: unset;
   width: 40px;
   height: 40px;
-  -o-object-fit: contain;
      object-fit: contain;
 }
+
 body.luma-theme main .section.feature-cards .cards > ul > li .cards-card-body {
   margin: 0;
   padding: 0;
   flex-direction: column;
   align-items: flex-start;
 }
+
 body.luma-theme main .section.feature-cards .cards > ul > li .cards-card-body h1, body.luma-theme main .section.feature-cards .cards > ul > li .cards-card-body h2, body.luma-theme main .section.feature-cards .cards > ul > li .cards-card-body h3, body.luma-theme main .section.feature-cards .cards > ul > li .cards-card-body h4 {
-  margin: 0 0 5px 0;
+  margin: 0 0 5px;
   font-size: 18px;
   font-weight: 700;
   text-transform: uppercase;
   line-height: 1.3;
-  color: #333333;
+  color: #333;
   padding-top: 0.8em;
   padding-bottom: 0.25em;
 }
+
 body.luma-theme main .section.feature-cards .cards > ul > li .cards-card-body p {
   margin: 0 !important;
   font-size: 14px;
   line-height: 1.5;
-  color: #666666;
+  color: #666;
   font-weight: 400;
 }
+
+/* stylelint-disable-next-line no-duplicate-selectors -- kept here so the cascade order stays the same */
 body.luma-theme main .section.feature-cards .cards {
   /* Embedded Responsive Styles */
 }
-@media (max-width: 900px) {
+
+@media (width <= 900px) {
   body.luma-theme main .section.feature-cards .cards {
     padding: 20px;
   }
+
   body.luma-theme main .section.feature-cards .cards > ul {
     flex-direction: column;
     gap: 25px;
   }
+
   body.luma-theme main .section.feature-cards .cards > ul > li {
     flex: 1 1 100%;
     max-width: 100%;
   }
 }
+
 body.luma-theme main .section.cards-container.luma-blog-cards > div {
   padding: 0;
 }
-@media screen and (max-width: 900px) {
+
+@media screen and (width <= 900px) {
   body.luma-theme main .section.cards-container.luma-blog-cards > div {
     padding: 0 16px;
   }
 }
+
 body.luma-theme main .section.cards-container.luma-blog-cards .cards-wrapper .cards.block ul li.teaser-overlay .cards-card-body {
-  height: -moz-fit-content;
   height: fit-content;
   bottom: 0;
   padding: 28px 24px;
 }
+
 body.luma-theme main .section.cards-container.luma-blog-cards .cards-wrapper .cards.block ul li.teaser-overlay .cards-card-body p {
   margin: 0;
 }
+
 body.luma-theme main .section.cards-container.luma-blog-cards .cards-wrapper .cards.block ul li.teaser-overlay .cards-card-body p a {
   display: block;
   font-size: 1.2rem;
-  font-family: "Adobe Clean Black";
+  font-family: "Adobe Clean Black", sans-serif;
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
@@ -1282,64 +1354,81 @@ body.luma-theme main .section.cards-container.luma-blog-cards .cards-wrapper .ca
   background: transparent;
   color: var(--text-light);
 }
+
 body.luma-theme main .section.cards-container.luma-blog-cards .cards-wrapper .cards.block ul li.teaser-overlay .cards-card-body p a::after {
   content: unset;
 }
+
 body.luma-theme main .section.cards-container.luma-blog-cards .cards-wrapper .cards.block ul li.teaser-overlay .cards-card-body p a:hover {
   text-decoration: unset;
 }
+
 body.luma-theme footer {
   background-color: #fff;
 }
+
 body.luma-theme footer .footer > div {
   padding: 50px 0;
 }
-@media screen and (max-width: 900px) {
+
+@media screen and (width <= 900px) {
   body.luma-theme footer .footer > div {
     padding: 40px 16px 24px;
   }
 }
+
 body.luma-theme footer .section:first-child .default-content-wrapper {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
 }
+
 body.luma-theme footer .section:first-child .default-content-wrapper p:has(picture) {
   margin: 0;
 }
+
 body.luma-theme footer .section:first-child .default-content-wrapper picture {
   display: block;
 }
+
 body.luma-theme footer .section:first-child .default-content-wrapper ul {
   gap: 2rem;
 }
-@media screen and (max-width: 900px) {
+
+@media screen and (width <= 900px) {
   body.luma-theme footer .section:first-child .default-content-wrapper ul {
     display: none;
   }
 }
+
 body.luma-theme footer .section:first-child .default-content-wrapper ul li a {
   color: var(--link-color);
 }
+
 body.luma-theme footer .section:first-child .default-content-wrapper ul li a::after {
   content: unset;
 }
+
 body.luma-theme footer .section:last-child {
   max-width: 50%;
 }
-@media screen and (max-width: 900px) {
+
+@media screen and (width <= 900px) {
   body.luma-theme footer .section:last-child {
     max-width: 100%;
   }
 }
+
 body.luma-theme footer .section:last-child .default-content-wrapper p {
   color: var(--text-color);
   margin-bottom: 0;
 }
+
 body.luma-theme .section.new-arrival-container {
   max-width: 1200px;
   margin: 0 auto;
 }
+
 body.luma-theme .section.new-arrival-container a {
   white-space: unset;
 }

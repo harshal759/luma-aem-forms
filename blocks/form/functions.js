@@ -327,7 +327,8 @@ function mapValue(value, pairs) {
 }
 
 /**
- * Shows the message under each invalid field and moves the focus to the first one. The click rule that
+ * Shows the message under each invalid field and moves the focus to the first one. The click rule
+ * that
  * runs trackSubmit replaces the default submit, which is what asks the browser to check the fields
  * (and so draws each message), so it is asked here.
  * @private

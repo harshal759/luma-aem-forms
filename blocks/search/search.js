@@ -97,7 +97,8 @@ function renderResult(result, searchTerms, titleTag) {
   if (result.title) {
     const title = document.createElement(titleTag);
     title.className = 'search-result-title';
-    // the whole card is already a link, so the title is plain text (a link inside a link is invalid)
+    // the whole card is already a link, so the title is plain text (a link inside a link is
+    //   invalid)
     const link = document.createElement('span');
     link.textContent = result.title;
     highlightTextElements(searchTerms, [link]);
