@@ -10,9 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-/* the form overrides and the Luma theme, loaded here so head.html only has styles.css (an @import has to come first) */
-@import url('aem-form-overrides.css');
-@import url('luma-theme.css');
+/* aem-form-overrides.css and luma-theme.css load from head.html, before this file */
 
 /*
  :root {

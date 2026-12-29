@@ -437,6 +437,27 @@ function ensureConsentModalHandled() {
 }
 
 /**
+ * Loads Adobe Launch (URL from the `launch` key in /placeholders) once the LCP is done, so its
+ * script work does not hold up the first render. Code that needs it waits for `launchReady`.
+ */
+async function loadLaunch() {
+  const { launch } = await fetchPlaceholders();
+  if (!launch) {
+    // eslint-disable-next-line no-console
+    console.warn('[launch] not loaded: "launch" key missing in /placeholders.json');
+    return;
+  }
+  const script = document.createElement('script');
+  script.src = launch;
+  script.async = true;
+  script.onload = () => {
+    window._launchReady = true;
+    document.dispatchEvent(new CustomEvent('launchReady'));
+  };
+  document.head.append(script);
+}
+
+/**
  * Loads everything that doesn't need to be delayed.
  * @param {Element} doc The container element
  */
@@ -468,7 +489,7 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   // eslint-disable-next-line import/no-cycle
-  window.setTimeout(() => import('./delayed.js'), 3000);
+  window.setTimeout(() => { loadLaunch(); import('./delayed.js'); }, 3000);
   // load anything that can be postponed to the latest here
 }
 
