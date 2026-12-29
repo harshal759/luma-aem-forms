@@ -334,7 +334,14 @@ export default async function decorate(block) {
 
   // Section metadata Style "TopRibbon" arrives lower-cased; experience decisioning fills
   // `.TopRibbon` (the class the reference site uses), so give the section that exact class.
-  nav.querySelector(':scope > .topribbon')?.classList.add('TopRibbon');
+  const ribbon = nav.querySelector(':scope > .topribbon');
+  if (ribbon) {
+    ribbon.classList.add('TopRibbon');
+    // the offer's markup comes from Adobe without alt text: treat its images as decorative
+    new MutationObserver(() => ribbon.querySelectorAll('img:not([alt])')
+      .forEach((img) => img.setAttribute('alt', '')))
+      .observe(ribbon, { childList: true, subtree: true });
+  }
 
   const navBrand = nav.querySelector('.nav-brand');
   const brandLink = navBrand.querySelector('.button');
