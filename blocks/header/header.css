@@ -594,3 +594,51 @@ header nav .nav-tools .sign-out-btn {
 header nav .nav-tools .sign-out-btn:hover {
   background: rgb(0 0 0 / 4%);
 }
+
+/* Top ribbon: an empty nav section (Style "TopRibbon") that experience decisioning fills,
+   shown full width above the nav as on luma.adobedemosystem.com. The class names are the ones the
+   decisioning offer and the reference markup use. */
+/* stylelint-disable selector-class-pattern */
+header nav:has(> .TopRibbon) {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: auto;
+}
+
+header nav > .TopRibbon {
+  order: -1;
+  display: flex;
+  justify-content: center;
+  flex: 0 0 100vw;
+  width: 100vw;
+  margin: 0 calc(50% - 50vw) 22px;
+  background-color: #fafafa;
+  font-size: 14px;
+}
+
+/* nothing delivered yet: take no room */
+header nav > .TopRibbon:not(:has(*)) {
+  display: none;
+}
+
+header nav > .TopRibbon .TopRibbon__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header nav > .TopRibbon .TopRibbon__image {
+  height: 30px;
+}
+
+/* wrapping stops the mobile row from shrinking: let the brand take what is left so
+   hamburger, logo and tools stay on one line under the ribbon */
+@media (width < 900px) {
+  header nav:has(> .TopRibbon) .nav-brand {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+/* stylelint-enable selector-class-pattern */

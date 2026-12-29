@@ -1017,6 +1017,8 @@ body.luma-theme header .nav-wrapper nav .nav-brand img {
 body.luma-theme header .nav-wrapper nav .nav-sections .default-content-wrapper ul li a {
   display: block;
   color: #000;
+  font-family: var(--heading-font-family);
+  font-size: 1.1rem;
 }
 body.luma-theme header .nav-wrapper nav .nav-sections .default-content-wrapper ul li a:hover {
   color: var(--main-accent-color);

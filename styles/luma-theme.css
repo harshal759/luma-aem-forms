@@ -185,6 +185,17 @@ body.luma-theme main .form.join-us .submit-wrapper button {
   min-width: 120px;
   font-weight: 700;
   line-height: 1;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+/* hover as on the Luma site: the button empties to its blue text and lifts. !important only because
+   form.css sets every submit button's hover colours with !important */
+body.luma-theme main .form.join-us .submit-wrapper button:hover {
+  border: 0;
+  background: transparent !important;
+  color: var(--main-accent-color) !important;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 16%);
+  transform: translateY(-1px);
 }
 
 @media (width <= 768px) {
@@ -647,6 +658,29 @@ body.luma-theme main .form.checkout .field-actions .plain-text-wrapper a:hover {
   background: #f7f7f7;
 }
 
+/* on a desktop the columns share the width as on the Luma site (1.5 : 1 : 1), whatever Column Span the
+   panels were authored with, so the Account switches keep their text on one line */
+@media (width > 1100px) {
+  body.luma-theme main .form.checkout form {
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr) minmax(260px, 1fr);
+  }
+
+  body.luma-theme main .form.checkout form > fieldset.panel-wrapper:not(.field-actions) {
+    grid-column: auto;
+  }
+
+  body.luma-theme main .form.checkout form > :is(.field-heading-checkout, .field-actions) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* from here the Account column (about 300px) holds the longest switch label on one line */
+@media (width >= 1200px) {
+  body.luma-theme main .form.checkout .checkbox-wrapper.switch label {
+    white-space: nowrap;
+  }
+}
+
 /* on a tablet the groups sit two per row; on a phone they stack */
 @media (601px <= width <= 1100px) {
   body.luma-theme main .form.checkout form > fieldset.panel-wrapper:not(.field-actions) {
@@ -748,6 +782,22 @@ body.luma-theme main .hero-container .hero:is(.image-left, .image-right) picture
   width: 100%;
   height: 400px;
   object-fit: cover;
+}
+
+/* a split hero is as tall as its image (or its text, when that is taller), not a fixed 500px, unless
+   the author set a Height. The text column takes what the 40px gap leaves, so it keeps its own 40px
+   padding after the text instead of running past the block's edge. */
+@media (width >= 768px) {
+  /* stylelint-disable-next-line selector-class-pattern -- class set by hero.js */
+  body.luma-theme main .hero-container .hero:is(.image-left, .image-right):not(.hero--has-height) {
+    height: auto;
+    min-height: 0;
+  }
+
+  body.luma-theme main .hero-container .hero:is(.image-left, .image-right) > div:nth-child(2) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
 
 /* ---- 5. buttons in a hero and in the cards of a feature-support section ---- */
