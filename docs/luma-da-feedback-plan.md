@@ -74,3 +74,30 @@ new DA data model, so the code can merge first and the DA content can move after
 - Tag taxonomy in the mobile-app instance (AEM author) – final tag names, need access or an export.
 - Is the decisioning activity limited to the reference host?
 - Is Task Management (Workfront) meant to run on this site (decides #7)?
+
+## Phase B status (29 Dec 2026)
+
+Done in DA and **previewed only** (aem.page). Nothing published to aem.live yet:
+
+- `/nav`: 4th section with Style `TopRibbon`. On the branch preview the decisioning offer fills it.
+- Titles without "(AEM Forms)": `/en/checkout`, `/en/luma-plus`, `/en/registration`, `/en/sign-in`.
+- `product-schema`: `damImageURL` → `image`, `category` → array of `luma:` tags (multi-select, 12 tags).
+- 58 product documents migrated (`category` list, `image`), tags taken from the old value plus the
+  reference catalogue for the same SKU (e.g. gear → `luma:gear`, `luma:accessories`). `gear/24-mg01-copy`
+  (an unpublished duplicate) was migrated but not previewed.
+- 25 products added from the reference catalogue: `fall-collection/` (8), `summer-collection/` (10),
+  `winter-collection/` (6), `men/mt02`. Images ingested into DA media.
+- Listing pages use `folder` / `skus`, not tags: no change needed.
+
+Still to do:
+
+1. Merge the code PR, **then** publish `/nav`, the 4 pages and every product document (the product index
+   is built from published content only; the live code before the merge cannot read tag lists).
+2. After publishing: check `/products-structured-content/query-index.json` – 82 rows, `category` holds the
+   tags separated by whitespace (the code also accepts commas); if the tags run together, change the
+   `category` selector in `helix-query.yaml` to the `li` elements.
+3. Config: move `/config/placeholder` to `/config/placeholders` once the Workfront values are known.
+4. Open `product-schema` in the schema editor to confirm the "Upgrade available" warning is gone.
+5. Optional listing pages for the fall / summer / winter collections.
+
+Backups of every DA document changed are kept outside the repo (scratchpad `da/backup/`).
